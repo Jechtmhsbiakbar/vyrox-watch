@@ -1,0 +1,5270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VYROX WATCH | Time Defines Your Style</title>
+  <meta name="description" content="VYROX WATCH menghadirkan pameran horologi modern dengan desain presisi, nyaman digunakan harian, dan mudah dipadukan dengan berbagai gaya.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VYROX WATCH : EDITORIAL SWISS HOROLOGY (SINGLE-FILE SOTD ARCHITECTURE)
+       Zero External CSS/JS/GLB | Wix Embed HTML & GitHub Pages Compatible
+       ========================================================================== */
+
+    :root {
+      /* Core Palette (Obsidian, Charcoal, Museum Matte, Single Champagne Accent) */
+      --bg-obsidian: #09090B;
+      --bg-charcoal: #121215;
+      --bg-charcoal-2: #19191D;
+      --bg-matte: #EAE7E1;
+
+      /* Typography & Surface Ink (Verified WCAG AA >= 6.22:1) */
+      --text-primary: #F4F3EF;
+      --text-secondary: #9C9A93;
+      --text-on-matte: #09090B;
+      --text-on-matte-muted: #4E4C47;
+
+      /* Single Deliberate Accent */
+      --accent-gold: #C9A96E;
+      --accent-gold-dim: rgba(201, 169, 110, 0.38);
+      --accent-gold-soft: rgba(201, 169, 110, 0.14);
+
+      /* Architectural 1px Hairline System */
+      --line-hairline: rgba(244, 243, 239, 0.14);
+      --line-interactive: rgba(244, 243, 239, 0.42);
+      --line-gold: rgba(201, 169, 110, 0.48);
+      --line-on-matte: rgba(9, 9, 11, 0.14);
+
+      /* Typography Families */
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Motion & Dimensions */
+      --ease-horology: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-swift: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-editorial: 0.85s;
+      --dur-ui: 0.34s;
+      --header-h: 72px;
+      --container-max: 1360px;
+      --gutter: clamp(1.25rem, 4vw, 3.75rem);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      color-scheme: dark;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* IMPORTANT: overflow-x: clip preserves position: sticky inside .pin-track */
+    body {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.65;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      overflow-x: clip;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Analog Film Grain Overlay (Ultra-Subtle Texture, Non-Interactive) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    /* Native Interaction Affordances (Base Layer) */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    input[type="checkbox"]:not(:disabled),
+    label[for],
+    [role="button"]:not([aria-disabled="true"]),
+    [role="tab"]:not([aria-disabled="true"]) {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    [aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    /* Skip Link & Screen Reader Helpers */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 1200;
+      padding: 0.75rem 1.25rem;
+      background-color: var(--accent-gold);
+      color: var(--bg-obsidian);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* Global Reading Progress Hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 1100;
+      pointer-events: none;
+    }
+
+    .scroll-progress__bar {
+      width: 100%;
+      height: 100%;
+      background-color: var(--accent-gold);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    /* Shared Architectural Container & Section Rhythm */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .section,
+    .special-offer,
+    .site-footer {
+      position: relative;
+      scroll-margin-top: var(--header-h);
+    }
+
+    .section {
+      border-top: 1px solid var(--line-hairline);
+    }
+
+    .section-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-index::before {
+      content: "";
+      display: inline-block;
+      width: 26px;
+      height: 1px;
+      background-color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .display-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-gold);
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    /* Sharp Architectural Buttons with Sweep Fill & Magnetic Micro-Pull */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 48px;
+      padding: 0.85rem 1.85rem;
+      border-radius: 0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      z-index: 1;
+      transition: color var(--dur-ui) var(--ease-horology),
+                  border-color var(--dur-ui) var(--ease-horology),
+                  background-color var(--dur-ui) var(--ease-horology),
+                  transform 0.28s var(--ease-horology);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background-color: var(--accent-gold);
+      color: var(--bg-obsidian);
+      border: 1px solid var(--accent-gold);
+    }
+
+    .btn--primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--text-primary);
+      transform: translateX(-102%);
+      transition: transform 0.48s var(--ease-horology);
+      z-index: -1;
+    }
+
+    .btn--primary:hover {
+      border-color: var(--text-primary);
+      color: var(--bg-obsidian);
+    }
+
+    .btn--primary:hover::before {
+      transform: translateX(0);
+    }
+
+    .btn--ghost {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--line-interactive);
+    }
+
+    .btn--ghost::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--text-primary);
+      transform: translateY(102%);
+      transition: transform 0.45s var(--ease-horology);
+      z-index: -1;
+    }
+
+    .btn--ghost:hover {
+      color: var(--bg-obsidian);
+      border-color: var(--text-primary);
+    }
+
+    .btn--ghost:hover::before {
+      transform: translateY(0);
+    }
+
+    .btn--gold-outline {
+      min-height: 44px;
+      padding: 0.6rem 1.2rem;
+      background-color: transparent;
+      color: var(--accent-gold);
+      border: 1px solid var(--line-gold);
+      font-size: 0.6875rem;
+    }
+
+    .btn--gold-outline::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--accent-gold);
+      transform: translateY(102%);
+      transition: transform 0.42s var(--ease-horology);
+      z-index: -1;
+    }
+
+    .btn--gold-outline:hover {
+      color: var(--bg-obsidian);
+      border-color: var(--accent-gold);
+    }
+
+    .btn--gold-outline:hover::before {
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       00. FIXED GLASS-HAIRLINE NAVIGATION & MOBILE DRAWER
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-h);
+      z-index: 820;
+      border-bottom: 1px solid transparent;
+      transition: background-color 0.45s var(--ease-horology),
+                  border-color 0.45s var(--ease-horology),
+                  backdrop-filter 0.45s var(--ease-horology);
+    }
+
+    /* Glass blur #1 (capped at 2 surfaces total across the entire document) */
+    .site-header.is-scrolled {
+      background-color: rgba(9, 9, 11, 0.84);
+      border-bottom-color: var(--line-hairline);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .site-header__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 44px;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-logo__mark {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--accent-gold);
+    }
+
+    .primary-nav {
+      display: none;
+    }
+
+    .primary-nav__list {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 1.8vw, 2.15rem);
+    }
+
+    .primary-nav__link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+    }
+
+    .primary-nav__link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      height: 1px;
+      background-color: var(--accent-gold);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.42s var(--ease-horology);
+    }
+
+    .primary-nav__link:hover,
+    .primary-nav__link.is-active {
+      color: var(--text-primary);
+    }
+
+    .primary-nav__link:hover::after,
+    .primary-nav__link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-shop-btn {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 0.8rem;
+      border: 1px solid var(--line-interactive);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .menu-toggle__lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 18px;
+    }
+
+    .menu-toggle__lines span {
+      display: block;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+    }
+
+    /* Mobile Slide-Over Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .mobile-drawer.is-open {
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .mobile-drawer__backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(9, 9, 11, 0.8);
+      opacity: 0;
+      transition: opacity 0.4s var(--ease-horology);
+    }
+
+    .mobile-drawer.is-open .mobile-drawer__backdrop {
+      opacity: 1;
+    }
+
+    .mobile-drawer__panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(88vw, 390px);
+      height: 100%;
+      background-color: var(--bg-obsidian);
+      border-left: 1px solid var(--line-hairline);
+      padding: 1.25rem var(--gutter) 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 0.52s var(--ease-horology);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.is-open .mobile-drawer__panel {
+      transform: translateX(0);
+    }
+
+    .mobile-drawer__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line-hairline);
+    }
+
+    .drawer-close {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--line-interactive);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .drawer-close:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .mobile-drawer__nav {
+      display: flex;
+      flex-direction: column;
+      margin-block: 1.75rem;
+    }
+
+    .mobile-drawer__link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      min-height: 56px;
+      padding-block: 0.75rem;
+      border-bottom: 1px solid var(--line-hairline);
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: var(--text-primary);
+      transition: color 0.25s ease, padding-left 0.3s var(--ease-horology);
+    }
+
+    .mobile-drawer__link span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+    }
+
+    .mobile-drawer__link:hover {
+      color: var(--accent-gold);
+      padding-left: 0.5rem;
+    }
+
+    .mobile-drawer__footer {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* ==========================================================================
+       MEDIA FRAMES: DARK VIGNETTE vs GALLERY MATTE (#EAE7E1) + LETTERBOX CROP
+       ========================================================================== */
+    .media-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0;
+      width: 100%;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform var(--dur-editorial) var(--ease-horology), opacity 0.45s ease;
+    }
+
+    /* Automatic Letterbox Helper for tall uncropped screenshots (toggled via VYROX_CONFIG) */
+    .media-frame img.has-letterbox {
+      object-fit: cover !important;
+      padding: 0 !important;
+      transform: scale(1.18);
+    }
+
+    /* Dark editorial seamless blending (j2, j7) */
+    .media-frame--dark {
+      background-color: var(--bg-obsidian);
+    }
+
+    .media-frame--dark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at center, transparent 44%, rgba(9, 9, 11, 0.84) 100%),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.26) 0%, transparent 24%, transparent 72%, rgba(9, 9, 11, 0.88) 100%);
+    }
+
+    /* Museum Gallery Matte Frame for white-background watches (j1, j3, j4, j5, j6) */
+    .media-frame--matte {
+      background-color: var(--bg-matte);
+      padding: clamp(0.85rem, 1.9vw, 1.45rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--line-hairline);
+    }
+
+    .media-frame--matte .matte-aperture {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      overflow: hidden;
+      background-color: var(--bg-matte);
+      border: 1px solid var(--line-on-matte);
+    }
+
+    .media-frame--matte .matte-aperture img {
+      object-fit: contain;
+      padding: 5%;
+      mix-blend-mode: multiply;
+    }
+
+    /* Full-bleed architectural flatlay photography (j6) inside matte frame */
+    .media-frame--matte-editorial .matte-aperture img {
+      object-fit: cover;
+      padding: 0;
+      mix-blend-mode: normal;
+    }
+
+    .media-frame--matte .matte-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-on-matte-muted);
+    }
+
+    /* Minimalist Horological SVG Dial Fallback (if any image fails to load) */
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.25rem;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .media-frame.is-fallback img {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .media-frame.is-fallback .media-fallback {
+      display: flex;
+    }
+
+    .media-frame--dark .media-fallback {
+      background: radial-gradient(circle at 50% 42%, #19191D 0%, #09090B 78%);
+      color: var(--text-primary);
+    }
+
+    .media-frame--matte .media-fallback {
+      background-color: var(--bg-matte);
+      color: var(--text-on-matte);
+    }
+
+    .media-fallback__dial {
+      width: clamp(70px, 34%, 126px);
+      height: auto;
+    }
+
+    .media-fallback__ref {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .media-fallback__hint {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+
+    .media-frame--dark .media-fallback__ref {
+      color: var(--accent-gold);
+    }
+
+    .media-frame--dark .media-fallback__hint {
+      color: var(--text-secondary);
+    }
+
+    .media-frame--matte .media-fallback__ref {
+      color: var(--text-on-matte);
+    }
+
+    .media-frame--matte .media-fallback__hint {
+      color: var(--text-on-matte-muted);
+    }
+
+    /* ==========================================================================
+       01. HOME / HERO 3D HOROLOGY STAGE
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: calc(var(--header-h) + clamp(1.75rem, 4vw, 3.5rem));
+      padding-bottom: clamp(1.75rem, 3vw, 2.75rem);
+      background-color: var(--bg-obsidian);
+      overflow: hidden;
+      scroll-margin-top: 0;
+    }
+
+    .hero__canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    /* Subtle architectural coordinate lines in hero background */
+    .hero__coord-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 52%;
+      width: 1px;
+      background-color: rgba(244, 243, 239, 0.06);
+      z-index: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    .hero__main {
+      position: relative;
+      z-index: 2;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      padding-block: clamp(1rem, 2.5vw, 2.5rem);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero__copy {
+      max-width: 660px;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7.2vw, 6.75rem);
+      font-weight: 400;
+      line-height: 0.93;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__title em {
+      font-style: italic;
+      color: var(--accent-gold);
+    }
+
+    .hero__subheadline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.15vw, 1.85rem);
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero__desc {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 46ch;
+      margin-bottom: 2.15rem;
+    }
+
+    .hero__cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    /* Procedural CSS 3D Stage (perspective: 1400px + preserve-3d) */
+    .hero-3d-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 490px;
+      margin-inline: auto;
+      aspect-ratio: 1 / 1;
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-3d-stage {
+      position: relative;
+      width: 86%;
+      height: 86%;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    /* Layer Back: translateZ(-100px) SVG Bezel & Degree Graduation Ring */
+    .hero-3d-back {
+      position: absolute;
+      inset: -14%;
+      transform: translateZ(-100px);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-bezel-svg {
+      width: 100%;
+      height: 100%;
+      animation: bezelOrbit 72s linear infinite;
+    }
+
+    body.motion-paused .hero-bezel-svg {
+      animation-play-state: paused;
+    }
+
+    @keyframes bezelOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Layer Mid: translateZ(0px) Frameless Obsidian Watch Monolith (j2.jpeg) */
+    .hero-3d-mid {
+      position: absolute;
+      inset: 6%;
+      transform: translateZ(0px);
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--line-gold);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    .hero-3d-mid .media-frame {
+      height: 100%;
+    }
+
+    .hero-3d-mid .media-frame--dark::after {
+      background:
+        radial-gradient(ellipse at 52% 48%, transparent 40%, rgba(9, 9, 11, 0.88) 98%),
+        linear-gradient(135deg, rgba(9, 9, 11, 0.3) 0%, transparent 45%, rgba(9, 9, 11, 0.72) 100%);
+    }
+
+    /* Dynamic Sapphire Reflection Sheen sweeping across Hero Dial */
+    .hero-glass-sheen {
+      position: absolute;
+      inset: -40%;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(244, 243, 239, 0.06) 46%,
+        rgba(201, 169, 110, 0.18) 50%,
+        rgba(244, 243, 239, 0.05) 54%,
+        transparent 62%
+      );
+      transform: translate3d(var(--sheen-x, -10%), var(--sheen-y, -10%), 0);
+      transition: transform 0.16s ease-out;
+    }
+
+    /* Layer Front: translateZ(60px) Crosshair & Live Ticking Horology Ring */
+    .hero-3d-front {
+      position: absolute;
+      inset: -4%;
+      transform: translateZ(60px);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-clock-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .hero-3d-tag {
+      position: absolute;
+      left: -4%;
+      bottom: 6%;
+      transform: translateZ(75px);
+      padding: 0.55rem 0.85rem;
+      background-color: rgba(9, 9, 11, 0.9);
+      border: 1px solid var(--line-gold);
+      pointer-events: none;
+    }
+
+    .hero-3d-tag__code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .hero-3d-tag__name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    /* Hero Bottom Telemetry Bar */
+    .hero__footer {
+      position: relative;
+      z-index: 2;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line-hairline);
+    }
+
+    .hero__footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .hero-telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+    }
+
+    .hero-clock-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .hero-clock-readout strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .hero-icon-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line-hairline);
+      color: var(--text-secondary);
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .hero-icon-toggle:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .hero-scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 44px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      transition: color 0.25s ease;
+    }
+
+    .hero-scroll-cue:hover {
+      color: var(--text-primary);
+    }
+
+    .hero-scroll-cue__line {
+      position: relative;
+      width: 1px;
+      height: 28px;
+      background-color: var(--line-hairline);
+      overflow: hidden;
+    }
+
+    .hero-scroll-cue__line::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background-color: var(--accent-gold);
+      animation: scrollCueDrop 2.4s var(--ease-horology) infinite;
+    }
+
+    body.motion-paused .hero-scroll-cue__line::after {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollCueDrop {
+      0% { transform: translateY(-100%); }
+      60% { transform: translateY(190%); }
+      100% { transform: translateY(190%); }
+    }
+
+    /* ==========================================================================
+       02. OUR STORY (Asymmetric Editorial + Vertical Parallax Watermark)
+       ========================================================================== */
+    .story {
+      padding-block: clamp(4.5rem, 10vw, 8.5rem);
+      background-color: var(--bg-obsidian);
+      overflow-x: clip;
+    }
+
+    .story__grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .story__watermark-col {
+      display: none;
+    }
+
+    .story__parallax-num {
+      font-family: var(--font-display);
+      font-size: clamp(6rem, 11vw, 10.5rem);
+      font-weight: 400;
+      line-height: 0.85;
+      color: rgba(201, 169, 110, 0.16);
+      user-select: none;
+      will-change: transform;
+    }
+
+    .story__vertical-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-top: 2rem;
+    }
+
+    .story__title {
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      margin-bottom: 1.75rem;
+    }
+
+    .story__paragraph {
+      font-size: clamp(1.02rem, 1.35vw, 1.18rem);
+      line-height: 1.82;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .story__pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line-hairline);
+      border-bottom: 1px solid var(--line-hairline);
+    }
+
+    .story__pillar {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .story__pillar:last-child {
+      border-bottom: none;
+    }
+
+    .story__pillar-code {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+    }
+
+    .story__pillar-text {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .story__plate-wrap {
+      position: relative;
+      will-change: transform;
+    }
+
+    .story__plate {
+      aspect-ratio: 4 / 5;
+      max-height: 610px;
+    }
+
+    /* ==========================================================================
+       03. OUR COLLECTION : STICKY-PIN 3D MULTI-LAYER SCROLLYTELLING SHOWCASE
+       ========================================================================== */
+    .collection-pin-section {
+      position: relative;
+      border-top: 1px solid var(--line-hairline);
+      scroll-margin-top: 0;
+      /* NO overflow: hidden here so position: sticky works flawlessly */
+    }
+
+    .pin-track {
+      position: relative;
+      height: 320vh;
+      background-color: var(--bg-obsidian);
+    }
+
+    .pin-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-obsidian);
+    }
+
+    /* Dynamic Subtle Backdrop Aura controlled by Stage 3 Elegance warmth */
+    .pin-stage__aura {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 66% 50%, rgba(201, 169, 110, 0.12) 0%, rgba(18, 18, 21, 0.6) 45%, #09090B 82%);
+      opacity: 0.4;
+      transition: opacity 0.6s ease;
+    }
+
+    .pin-stage__inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr auto;
+      padding-top: calc(var(--header-h) + 0.75rem);
+      padding-bottom: 1.25rem;
+      gap: 0.75rem;
+    }
+
+    .pin-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .pin-top-meta .section-index {
+      margin-bottom: 0;
+    }
+
+    .pin-stage-counter {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+    }
+
+    .pin-stage-counter strong {
+      color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .pin-content-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      min-height: 0;
+    }
+
+    /* Editorial Copy Column (Crossfading 4 Stages - Zero Ghost Overlap) */
+    .pin-copy-stack {
+      position: relative;
+      min-height: 190px;
+      display: flex;
+      align-items: center;
+    }
+
+    .pin-copy-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.16s ease,
+                  transform 0.22s ease,
+                  visibility 0s linear 0.16s;
+    }
+
+    .pin-copy-slide.is-active {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition: opacity 0.42s var(--ease-horology) 0.1s,
+                  transform 0.54s var(--ease-horology) 0.08s,
+                  visibility 0s linear 0s;
+    }
+
+    .pin-copy-slide__tag {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.55rem;
+    }
+
+    .pin-copy-slide__title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.85rem);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      margin-bottom: 0.7rem;
+      transition: letter-spacing 0.75s var(--ease-horology);
+    }
+
+    .pin-copy-slide.is-active .pin-copy-slide__title {
+      letter-spacing: -0.02em;
+    }
+
+    .pin-copy-slide__desc {
+      font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 38ch;
+      margin-bottom: 1rem;
+    }
+
+    .pin-copy-slide__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .pin-copy-slide__ref {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      padding-left: 0.75rem;
+      border-left: 1px solid var(--accent-gold);
+    }
+
+    /* 3D Exploded Multi-Layer Viewport */
+    .pin-3d-viewport {
+      position: relative;
+      width: 100%;
+      max-width: min(62vw, 240px);
+      aspect-ratio: 1 / 1;
+      margin-inline: auto;
+      perspective: 1600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-3d-world {
+      position: relative;
+      width: 84%;
+      height: 84%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .pin-layer {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* Layer 0: Astronomical / Tachymeter SVG Grid (Z -130px base) */
+    .pin-layer--0 {
+      inset: -26%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Layer 1: Metallic Bevel Ring & Roman Degree Markers (Z -50px base) */
+    .pin-layer--1 {
+      inset: -12%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Layer 2: 3D Watch Monolith Stack (Z 0px base) */
+    .pin-layer--2 {
+      inset: 4%;
+      border: 1px solid var(--line-gold);
+      background-color: var(--bg-obsidian);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .pin-watch-card {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0.62s var(--ease-horology), transform 0.78s var(--ease-horology);
+    }
+
+    .pin-watch-card.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .pin-watch-card .media-frame {
+      height: 100%;
+      border: none;
+    }
+
+    /* Layer 3: Sapphire Glass Diagonal Reflection Sheen (Z +55px base) */
+    .pin-layer--3 {
+      inset: 4%;
+      overflow: hidden;
+      border: 1px solid rgba(244, 243, 239, 0.16);
+    }
+
+    .pin-sapphire-sheen {
+      position: absolute;
+      inset: -60%;
+      background: linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(244, 243, 239, 0.08) 47%,
+        rgba(201, 169, 110, 0.28) 50%,
+        rgba(244, 243, 239, 0.06) 53%,
+        transparent 60%
+      );
+      will-change: transform;
+    }
+
+    /* Layer 4: Floating Technical Callouts & Coordinates (Z +95px base) */
+    .pin-layer--4 {
+      inset: -8%;
+    }
+
+    .pin-callout-top {
+      display: none;
+      position: absolute;
+      top: 2%;
+      right: -2%;
+      padding: 0.45rem 0.7rem;
+      background-color: rgba(9, 9, 11, 0.88);
+      border: 1px solid var(--line-gold);
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      white-space: nowrap;
+    }
+
+    .pin-callout-bottom {
+      display: none;
+      position: absolute;
+      bottom: 2%;
+      left: -2%;
+      padding: 0.45rem 0.7rem;
+      background-color: rgba(9, 9, 11, 0.88);
+      border: 1px solid var(--line-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* Right-Side Clickable Vertical Progress Rail (01 - 04) */
+    .pin-rail {
+      position: absolute;
+      right: var(--gutter);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .pin-rail__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      min-height: 44px;
+      padding: 0.35rem 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+    }
+
+    .pin-rail__line {
+      width: 18px;
+      height: 1px;
+      background-color: var(--line-interactive);
+      transition: width 0.35s var(--ease-horology), background-color 0.25s ease;
+    }
+
+    .pin-rail__btn:hover,
+    .pin-rail__btn.is-active {
+      color: var(--accent-gold);
+    }
+
+    .pin-rail__btn.is-active .pin-rail__line {
+      width: 34px;
+      background-color: var(--accent-gold);
+    }
+
+    /* Bottom Sticky HUD (Horizontal Progress + % + Skip to Catalog) */
+    .pin-hud-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line-hairline);
+    }
+
+    .pin-hud-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex: 1 1 200px;
+      max-width: 440px;
+    }
+
+    .pin-hud-percent {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--accent-gold);
+      min-width: 3.1rem;
+    }
+
+    .pin-hud-bar {
+      position: relative;
+      flex: 1 1 auto;
+      height: 2px;
+      background-color: var(--line-hairline);
+      overflow: hidden;
+    }
+
+    .pin-hud-bar__fill {
+      width: 100%;
+      height: 100%;
+      background-color: var(--accent-gold);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .pin-mobile-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pin-mobile-dot {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .pin-mobile-dot.is-active {
+      border-color: var(--accent-gold);
+      background-color: var(--accent-gold);
+      color: #09090B;
+      font-weight: 600;
+    }
+
+    .pin-skip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--line-interactive);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .pin-skip-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       04. BEST SELLERS (Asymmetric Editorial Gallery Grid + 3D Hover Tilt)
+       ========================================================================== */
+    .best-sellers {
+      padding-block: clamp(4.5rem, 9vw, 8.5rem);
+      background-color: var(--bg-charcoal);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
+    }
+
+    .section-header__row {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .section-header__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.4vw, 3.85rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .section-header__title em {
+      font-style: italic;
+      color: var(--accent-gold);
+    }
+
+    .section-header__note {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      max-width: 44ch;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
+      border: 1px solid var(--line-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background-color: transparent;
+      transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--line-interactive);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: var(--bg-obsidian);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--line-hairline);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: border-color 0.4s var(--ease-horology),
+                  transform 0.35s var(--ease-horology);
+    }
+
+    .product-card:hover {
+      border-color: var(--line-gold);
+    }
+
+    .product-card__media-wrap {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line-hairline);
+    }
+
+    .product-card__media {
+      aspect-ratio: 4 / 5;
+    }
+
+    .product-card:hover .product-card__media img:not(.has-letterbox) {
+      transform: scale(1.04);
+    }
+
+    .product-card__body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      gap: 0.8rem;
+    }
+
+    .product-card__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .product-card__series {
+      color: var(--accent-gold);
+    }
+
+    .product-card__name {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .product-card__tagline {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: auto;
+    }
+
+    .product-card__footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-top: 1.15rem;
+      margin-top: 0.5rem;
+      border-top: 1px solid var(--line-hairline);
+    }
+
+    .product-card__price-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .product-card__price {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    .product-card__price-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .product-card__btn {
+      min-height: 44px;
+      padding: 0.6rem 1.05rem;
+      border: 1px solid var(--line-interactive);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      transition: background-color 0.3s var(--ease-horology),
+                  border-color 0.3s var(--ease-horology),
+                  color 0.3s var(--ease-horology);
+    }
+
+    .product-card__btn:hover {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: var(--bg-obsidian);
+    }
+
+    /* ==========================================================================
+       05. THE DETAILS (Interactive Horological Blueprint SVG + 1px Spec Index)
+       ========================================================================== */
+    .details {
+      padding-block: clamp(4.5rem, 9vw, 8.5rem);
+      background-color: var(--bg-obsidian);
+    }
+
+    .details__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .details__title {
+      font-size: clamp(2.3rem, 4.5vw, 3.9rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .anatomy-panel {
+      position: relative;
+      padding: 1.5rem;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--line-hairline);
+      margin-bottom: 1.35rem;
+    }
+
+    .anatomy-panel__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--line-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .anatomy-panel__active {
+      color: var(--accent-gold);
+    }
+
+    .anatomy-svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      margin-inline: auto;
+      display: block;
+    }
+
+    .anatomy-zone {
+      opacity: 0.32;
+      transition: opacity 0.38s var(--ease-horology);
+    }
+
+    .anatomy-zone .zone-stroke {
+      stroke: #F4F3EF;
+      transition: stroke 0.38s ease, stroke-width 0.38s ease;
+    }
+
+    .anatomy-zone .zone-dot {
+      fill: #9C9A93;
+      transition: fill 0.38s ease;
+    }
+
+    .anatomy-zone .zone-text {
+      fill: #9C9A93;
+      transition: fill 0.38s ease;
+    }
+
+    .anatomy-zone.is-highlighted {
+      opacity: 1;
+    }
+
+    .anatomy-zone.is-highlighted .zone-stroke {
+      stroke: #C9A96E;
+      stroke-width: 1.6;
+    }
+
+    .anatomy-zone.is-highlighted .zone-dot,
+    .anatomy-zone.is-highlighted .zone-text {
+      fill: #C9A96E;
+    }
+
+    .details__transparency {
+      padding: 1.25rem;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--line-hairline);
+      border-left: 2px solid var(--accent-gold);
+      font-size: 0.875rem;
+      line-height: 1.68;
+      color: var(--text-secondary);
+    }
+
+    .details__transparency strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.45rem;
+    }
+
+    .spec-sheet {
+      border-top: 1px solid var(--line-hairline);
+    }
+
+    .spec-item {
+      border-bottom: 1px solid var(--line-hairline);
+      transition: background-color 0.3s ease;
+    }
+
+    .spec-item:hover,
+    .spec-item.is-open {
+      background-color: rgba(18, 18, 21, 0.72);
+    }
+
+    .spec-item__trigger {
+      width: 100%;
+      min-height: 64px;
+      padding: 1.2rem 0.75rem;
+      display: grid;
+      grid-template-columns: 1fr 28px;
+      align-items: center;
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .spec-item__code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+    }
+
+    .spec-item__heading {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .spec-item__label {
+      font-family: var(--font-display);
+      font-size: 1.52rem;
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--text-primary);
+      transition: color 0.25s ease;
+    }
+
+    .spec-item__trigger:hover .spec-item__label,
+    .spec-item.is-open .spec-item__label {
+      color: var(--accent-gold);
+    }
+
+    .spec-item__summary {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .spec-item__icon {
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent-gold);
+      border: 1px solid var(--line-hairline);
+      transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .spec-item.is-open .spec-item__icon {
+      border-color: var(--accent-gold);
+      background-color: var(--accent-gold);
+      color: var(--bg-obsidian);
+    }
+
+    .spec-item__panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s var(--ease-horology);
+    }
+
+    .spec-item.is-open .spec-item__panel {
+      grid-template-rows: 1fr;
+    }
+
+    .spec-item__panel-inner {
+      overflow: hidden;
+    }
+
+    .spec-item__detail {
+      padding: 0 1rem 1.35rem 0.75rem;
+      font-size: 0.9rem;
+      line-height: 1.72;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       06. BEHIND THE COLLECTION (Interactive 4-Stage Timeline)
+       ========================================================================== */
+    .process {
+      padding-block: clamp(4.5rem, 9vw, 8.5rem);
+      background-color: var(--bg-charcoal);
+    }
+
+    .process__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line-hairline);
+      border-bottom: 1px solid var(--line-hairline);
+    }
+
+    .process-step {
+      position: relative;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: background-color 0.35s var(--ease-horology);
+    }
+
+    .process-step::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent-gold);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.55s var(--ease-horology);
+    }
+
+    .process-step:hover::before {
+      transform: scaleX(1);
+    }
+
+    .process-step:last-child {
+      border-bottom: none;
+    }
+
+    .process-step__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .process-step__num {
+      font-family: var(--font-display);
+      font-size: clamp(3.15rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 0.88;
+      color: var(--accent-gold);
+      opacity: 0.85;
+    }
+
+    .process-step__phase {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .process-step__title {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .process-step__desc {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 34ch;
+    }
+
+    /* ==========================================================================
+       07. SPECIAL OFFER : COUPLE WATCH BUNDLE (Opposing 3D Diptych + Live Swap)
+       ========================================================================== */
+    .special-offer {
+      padding-block: clamp(4.5rem, 9vw, 8rem);
+      background-color: var(--bg-obsidian);
+      border-top: 1px solid var(--line-gold);
+      border-bottom: 1px solid var(--line-gold);
+    }
+
+    .offer__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .offer__diptych-scene {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(0.85rem, 2vw, 1.5rem);
+      perspective: 1200px;
+      align-items: stretch;
+    }
+
+    .offer__plate-card {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--line-hairline);
+      transition: transform 0.65s var(--ease-horology), border-color 0.35s ease;
+    }
+
+    .offer__plate-card:hover {
+      border-color: var(--line-gold);
+    }
+
+    .offer__plate-card .media-frame {
+      height: 100%;
+      border: none;
+    }
+
+    .offer__plate-label {
+      position: absolute;
+      left: 0.65rem;
+      bottom: 0.65rem;
+      z-index: 4;
+      padding: 0.35rem 0.6rem;
+      background-color: rgba(9, 9, 11, 0.88);
+      border: 1px solid var(--line-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .offer__ampersand {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateZ(36px);
+      z-index: 6;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--accent-gold);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--accent-gold);
+    }
+
+    .offer__title {
+      font-size: clamp(2.5rem, 4.8vw, 4.35rem);
+      margin-bottom: 1.25rem;
+    }
+
+    .offer__desc {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin-bottom: 1.65rem;
+    }
+
+    .offer__desc strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .offer__price-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.65rem 1.25rem;
+      padding: 1.2rem 0;
+      margin-bottom: 1.65rem;
+      border-top: 1px solid var(--line-hairline);
+      border-bottom: 1px solid var(--line-hairline);
+    }
+
+    .offer__price {
+      font-family: var(--font-mono);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--accent-gold);
+    }
+
+    .offer__price-note {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .bundle-picker {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .bundle-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: 0;
+    }
+
+    .bundle-field label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .bundle-field select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem 0.9rem;
+      color-scheme: dark;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--line-interactive);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      line-height: 1.3;
+      border-radius: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 0.25s ease;
+    }
+
+    .bundle-field select option {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+    }
+
+    .bundle-field select:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .bundle-gift {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-height: 44px;
+      margin-bottom: 1.35rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .bundle-gift input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .offer__footnote {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       08. CONTACT VYROX & TRANSPARENT 2-ROW FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--bg-charcoal);
+      padding-top: clamp(4rem, 8vw, 6.5rem);
+      padding-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding-bottom: clamp(2.75rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line-hairline);
+    }
+
+    .footer-top__lead {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-top__sub {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      max-width: 40ch;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line-hairline);
+      border-left: 1px solid var(--line-hairline);
+    }
+
+    .contact-cell {
+      padding: 1.35rem 1.5rem;
+      background-color: var(--bg-obsidian);
+      border-right: 1px solid var(--line-hairline);
+      border-bottom: 1px solid var(--line-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .contact-cell:hover {
+      background-color: var(--bg-charcoal-2);
+    }
+
+    .contact-cell__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .contact-cell__label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .contact-cell__status {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .contact-cell__value {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      word-break: break-word;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      text-align: left;
+      transition: color 0.25s ease;
+    }
+
+    a.contact-cell__value:hover,
+    button.contact-cell__value:hover {
+      color: var(--accent-gold);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .footer-copyright {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .footer-planning-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-policies {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.85rem;
+    }
+
+    .footer-policy-btn {
+      min-height: 44px;
+      padding: 0.35rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+    }
+
+    .footer-policy-btn:hover {
+      color: var(--accent-gold);
+    }
+
+    .footer-policy-sep {
+      color: var(--line-interactive);
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       EDITORIAL MODALS (Product Quick-View, Order Summary, & Policy Tabs)
+       ========================================================================== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.75rem, 2.5vw, 1.75rem);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .modal.is-open {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Glass blur #2 (within strict 1-2 surface cap) */
+    .modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(9, 9, 11, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.35s var(--ease-horology);
+    }
+
+    .modal.is-open .modal__backdrop {
+      opacity: 1;
+    }
+
+    .modal__dialog {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1020px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--line-gold);
+      transform: translateY(18px);
+      opacity: 0;
+      transition: transform 0.45s var(--ease-horology), opacity 0.35s ease;
+    }
+
+    .modal__dialog--narrow {
+      max-width: 650px;
+    }
+
+    .modal.is-open .modal__dialog {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .modal__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.4rem;
+      border-bottom: 1px solid var(--line-hairline);
+      background-color: var(--bg-obsidian);
+    }
+
+    .modal__bar-code {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .modal__close {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--line-interactive);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .modal__close:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .modal__body {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .modal__media-col {
+      background-color: var(--bg-obsidian);
+      border-bottom: 1px solid var(--line-hairline);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .modal__media-frame {
+      aspect-ratio: 4 / 5;
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .modal__gallery-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .gallery-angle-btn {
+      flex: 1 1 0;
+      min-height: 44px;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--line-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .gallery-angle-btn:hover {
+      border-color: var(--line-interactive);
+      color: var(--text-primary);
+    }
+
+    .gallery-angle-btn.is-active {
+      border-color: var(--accent-gold);
+      background-color: var(--accent-gold);
+      color: #09090B;
+      font-weight: 600;
+    }
+
+    .modal__info-col {
+      padding: clamp(1.25rem, 2.4vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .modal__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .modal__price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line-hairline);
+    }
+
+    .modal__price {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--accent-gold);
+    }
+
+    .modal__stock {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      padding: 0.35rem 0.65rem;
+      border: 1px solid var(--line-hairline);
+      background-color: var(--bg-obsidian);
+    }
+
+    .modal__desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .modal__specs {
+      border-top: 1px solid var(--line-hairline);
+    }
+
+    .modal__spec-row {
+      display: grid;
+      grid-template-columns: minmax(105px, 34%) 1fr;
+      gap: 0.65rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--line-hairline);
+      font-size: 0.835rem;
+      line-height: 1.45;
+    }
+
+    .modal__spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .modal__spec-val {
+      color: var(--text-primary);
+    }
+
+    .modal__disclaimer {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      padding: 0.65rem 0.85rem;
+      background-color: var(--bg-obsidian);
+      border-left: 2px solid var(--accent-gold);
+    }
+
+    .modal__actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 0.15rem;
+    }
+
+    .modal__actions .btn {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+    }
+
+    /* Order Summary & Policy Modal Content */
+    .dialog-pad {
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .summary-box {
+      padding: 1.1rem;
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--line-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .summary-status {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      padding: 0.85rem 1rem;
+      background-color: var(--bg-charcoal-2);
+      border-left: 2px solid var(--accent-gold);
+    }
+
+    .policy-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      border-bottom: 1px solid var(--line-hairline);
+      padding-bottom: 1rem;
+    }
+
+    .policy-tab {
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--line-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .policy-tab:hover {
+      color: var(--text-primary);
+      border-color: var(--line-interactive);
+    }
+
+    .policy-tab.is-active {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: var(--bg-obsidian);
+    }
+
+    .policy-block {
+      display: none;
+      padding: 1.25rem;
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--line-hairline);
+      border-left: 2px solid var(--accent-gold);
+    }
+
+    .policy-block.is-active {
+      display: block;
+    }
+
+    .policy-block h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 500;
+      margin-bottom: 0.55rem;
+      color: var(--text-primary);
+    }
+
+    .policy-block p {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .policy-badge {
+      display: inline-block;
+      margin-bottom: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    /* Polite Inline Toast Notification */
+    .toast-banner {
+      position: fixed;
+      right: var(--gutter);
+      bottom: 1.5rem;
+      z-index: 1150;
+      max-width: min(92vw, 420px);
+      padding: 1rem 1.25rem;
+      background-color: var(--bg-obsidian);
+      border: 1px solid var(--accent-gold);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.4s var(--ease-horology), opacity 0.35s ease;
+    }
+
+    .toast-banner.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL & REDUCED-MOTION COMPLIANCE
+       ========================================================================== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js-ready [data-reveal] {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity var(--dur-editorial) var(--ease-horology),
+                    transform var(--dur-editorial) var(--ease-horology);
+      }
+
+      .js-ready [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .hero-bezel-svg,
+      .hero-scroll-cue__line::after {
+        animation: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (375px Mobile -> 768px Tablet -> 1280px+ Desktop)
+       ========================================================================== */
+    @media (min-width: 768px) {
+      .pin-track {
+        height: 420vh;
+      }
+
+      .pin-content-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2.5rem;
+        padding-right: 4.5rem;
+      }
+
+      .pin-copy-stack {
+        min-height: 280px;
+      }
+
+      .pin-3d-viewport {
+        max-width: 440px;
+      }
+
+      .pin-callout-top,
+      .pin-callout-bottom {
+        display: block;
+      }
+
+      .pin-rail {
+        display: flex;
+      }
+
+      .pin-mobile-dots {
+        display: none;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+
+      .process__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-step {
+        padding: 2.25rem 1.75rem;
+        border-right: 1px solid var(--line-hairline);
+      }
+
+      .process-step:nth-child(2n) {
+        border-right: none;
+      }
+
+      .process-step:nth-child(n+3) {
+        border-bottom: none;
+      }
+
+      .bundle-picker {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .modal__actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .primary-nav {
+        display: block;
+      }
+
+      .header-shop-btn {
+        display: inline-flex;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .hero__coord-line {
+        display: block;
+      }
+
+      .hero__grid {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: clamp(2.5rem, 5vw, 5rem);
+      }
+
+      .hero-3d-viewport {
+        max-width: 520px;
+      }
+
+      .story__grid {
+        grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: clamp(2rem, 4vw, 4rem);
+      }
+
+      .story__watermark-col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        border-right: 1px solid var(--line-hairline);
+        padding-right: 1.5rem;
+        height: 100%;
+      }
+
+      .pin-3d-viewport {
+        max-width: 490px;
+      }
+
+      .section-header__row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      /* Asymmetric 12-Column Editorial Best Sellers Rhythm (7+5 / 5+7) */
+      .products-grid.is-asymmetric {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 1.75rem;
+      }
+
+      .products-grid.is-asymmetric .product-card:nth-child(1) {
+        grid-column: span 7;
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      }
+
+      .products-grid.is-asymmetric .product-card:nth-child(1) .product-card__media-wrap {
+        border-bottom: none;
+        border-right: 1px solid var(--line-hairline);
+      }
+
+      .products-grid.is-asymmetric .product-card:nth-child(1) .product-card__media {
+        height: 100%;
+        aspect-ratio: auto;
+      }
+
+      .products-grid.is-asymmetric .product-card:nth-child(2) {
+        grid-column: span 5;
+      }
+
+      .products-grid.is-asymmetric .product-card:nth-child(3) {
+        grid-column: span 5;
+      }
+
+      .products-grid.is-asymmetric .product-card:nth-child(4) {
+        grid-column: span 7;
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      }
+
+      .products-grid.is-asymmetric .product-card:nth-child(4) .product-card__media-wrap {
+        border-bottom: none;
+        border-right: 1px solid var(--line-hairline);
+      }
+
+      .products-grid.is-asymmetric .product-card:nth-child(4) .product-card__media {
+        height: 100%;
+        aspect-ratio: auto;
+      }
+
+      .products-grid.is-single {
+        grid-template-columns: minmax(0, 860px);
+        justify-content: center;
+      }
+
+      .products-grid.is-single .product-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .products-grid.is-single .product-card__media-wrap {
+        border-bottom: none;
+        border-right: 1px solid var(--line-hairline);
+      }
+
+      .details__grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(3rem, 5vw, 5rem);
+      }
+
+      .details__left {
+        position: sticky;
+        top: calc(var(--header-h) + 2rem);
+      }
+
+      .process__grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .process-step {
+        padding: 2.5rem 1.75rem;
+        border-bottom: none;
+        border-right: 1px solid var(--line-hairline);
+      }
+
+      .process-step:first-child {
+        padding-left: 0;
+      }
+
+      .process-step:last-child {
+        border-right: none;
+        padding-right: 0;
+      }
+
+      .offer__grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(3rem, 5vw, 5rem);
+      }
+
+      /* Opposing 3D Editorial Diptych Angles on Desktop */
+      .offer__plate-card--left {
+        transform: rotateY(10deg) translateZ(10px);
+      }
+
+      .offer__plate-card--right {
+        transform: rotateY(-10deg) translateZ(10px);
+      }
+
+      .offer__plate-card--left:hover,
+      .offer__plate-card--right:hover {
+        transform: rotateY(0deg) translateZ(20px);
+      }
+
+      .footer-top {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(3rem, 5vw, 5rem);
+        align-items: start;
+      }
+
+      .modal__body {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      }
+
+      .modal__media-col {
+        border-bottom: none;
+        border-right: 1px solid var(--line-hairline);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lompat ke konten utama</a>
+
+  <!-- Global Reading Progress Bar (2px Champagne Gold) -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- ========================================================================
+       00. FIXED GLASS-HAIRLINE NAVIGATION BAR
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#home" class="brand-logo" data-scroll-target="#home" aria-label="VYROX WATCH Beranda">
+        <svg class="brand-logo__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1"/>
+          <line x1="12" y1="3" x2="12" y2="5.5" stroke="currentColor" stroke-width="1"/>
+          <line x1="12" y1="12" x2="12" y2="6.8" stroke="#F4F3EF" stroke-width="1.2"/>
+          <line x1="12" y1="12" x2="16.2" y2="12" stroke="currentColor" stroke-width="1.1"/>
+        </svg>
+        <span>VYROX</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Navigasi Utama">
+        <ul class="primary-nav__list">
+          <li><a href="#home" class="primary-nav__link is-active" data-scroll-target="#home">HOME</a></li>
+          <li><a href="#our-story" class="primary-nav__link" data-scroll-target="#our-story">OUR STORY</a></li>
+          <li><a href="#collection" class="primary-nav__link" data-scroll-target="#collection">COLLECTION</a></li>
+          <li><a href="#best-sellers" class="primary-nav__link" data-scroll-target="#best-sellers">BEST SELLERS</a></li>
+          <li><a href="#our-details" class="primary-nav__link" data-scroll-target="#our-details">OUR DETAILS</a></li>
+          <li><a href="#contact" class="primary-nav__link" data-scroll-target="#contact">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#best-sellers" class="btn btn--gold-outline header-shop-btn" data-scroll-target="#best-sellers">SHOP NOW</a>
+        <button type="button" class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Buka menu navigasi">
+          <span>MENU</span>
+          <span class="menu-toggle__lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Menu Navigasi VYROX" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" id="drawerBackdrop"></div>
+    <div class="mobile-drawer__panel">
+      <div>
+        <div class="mobile-drawer__top">
+          <span class="brand-logo" aria-hidden="true">VYROX</span>
+          <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Tutup menu navigasi">CLOSE</button>
+        </div>
+        <nav class="mobile-drawer__nav" aria-label="Navigasi Mobile">
+          <a href="#home" class="mobile-drawer__link" data-scroll-target="#home">Home</a>
+          <a href="#our-story" class="mobile-drawer__link" data-scroll-target="#our-story">Our Story</a>
+          <a href="#collection" class="mobile-drawer__link" data-scroll-target="#collection">Collection</a>
+          <a href="#best-sellers" class="mobile-drawer__link" data-scroll-target="#best-sellers">Best Sellers</a>
+          <a href="#our-details" class="mobile-drawer__link" data-scroll-target="#our-details">Our Details</a>
+          <a href="#contact" class="mobile-drawer__link" data-scroll-target="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="mobile-drawer__footer">
+        <a href="#best-sellers" class="btn btn--primary" data-scroll-target="#best-sellers">SHOP NOW</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         01. HOME / HERO 3D HOROLOGY STAGE
+         ====================================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <canvas class="hero__canvas" id="heroParticlesCanvas" aria-hidden="true"></canvas>
+      <div class="hero__coord-line" aria-hidden="true"></div>
+
+      <div class="hero__main">
+        <div class="container">
+          <div class="hero__grid">
+            <div class="hero__copy">
+              <p class="section-index">VYROX WATCH</p>
+              <h1 class="hero__title" id="hero-heading">
+                TIME <em>DEFINES</em><br>YOUR STYLE.
+              </h1>
+              <p class="hero__subheadline">More than just a watch. A statement of your style.</p>
+              <p class="hero__desc">
+                Temukan jam tangan yang melengkapi setiap aktivitas dan penampilan Anda.
+              </p>
+              <div class="hero__cta-group">
+                <a href="#collection" class="btn btn--primary" data-magnetic data-scroll-target="#collection">EXPLORE COLLECTION</a>
+                <a href="#best-sellers" class="btn btn--ghost" data-magnetic data-scroll-target="#best-sellers">SHOP NOW</a>
+              </div>
+            </div>
+
+            <!-- Procedural CSS 3D Multi-Layer Watch Stage -->
+            <div class="hero-3d-viewport" id="hero3dViewport">
+              <div class="hero-3d-stage" id="hero3dStage">
+                <!-- Layer Back (Z: -100px): Rotating Minimalist Bezel SVG -->
+                <div class="hero-3d-back" aria-hidden="true">
+                  <svg class="hero-bezel-svg" viewBox="0 0 500 500" fill="none">
+                    <circle cx="250" cy="250" r="236" stroke="#F4F3EF" stroke-opacity="0.14" stroke-width="1"/>
+                    <circle cx="250" cy="250" r="218" stroke="#C9A96E" stroke-opacity="0.34" stroke-width="0.9" stroke-dasharray="2 8"/>
+                    <circle cx="250" cy="250" r="192" stroke="#F4F3EF" stroke-opacity="0.1" stroke-width="0.75"/>
+                    <line x1="250" y1="6" x2="250" y2="26" stroke="#C9A96E" stroke-width="1.3"/>
+                    <line x1="250" y1="474" x2="250" y2="494" stroke="#C9A96E" stroke-width="1.3"/>
+                    <line x1="6" y1="250" x2="26" y2="250" stroke="#C9A96E" stroke-width="1.3"/>
+                    <line x1="474" y1="250" x2="494" y2="250" stroke="#C9A96E" stroke-width="1.3"/>
+                    <line x1="84" y1="84" x2="96" y2="96" stroke="#F4F3EF" stroke-opacity="0.32" stroke-width="1"/>
+                    <line x1="416" y1="84" x2="404" y2="96" stroke="#F4F3EF" stroke-opacity="0.32" stroke-width="1"/>
+                    <line x1="84" y1="416" x2="96" y2="404" stroke="#F4F3EF" stroke-opacity="0.32" stroke-width="1"/>
+                    <line x1="416" y1="416" x2="404" y2="404" stroke="#F4F3EF" stroke-opacity="0.32" stroke-width="1"/>
+                  </svg>
+                </div>
+
+                <!-- Layer Mid (Z: 0px): Hero Watch j2.jpeg + Glass Sheen -->
+                <div class="hero-3d-mid">
+                  <div class="media-frame media-frame--dark">
+                    <img
+                      src="images/j2.jpeg"
+                      alt="VYROX CLASSIC V01 integrated steel bracelet dial hitam di atas batu gelap"
+                      width="736"
+                      height="736"
+                      fetchpriority="high"
+                      data-config-img="j2"
+                    >
+                    <div class="media-fallback" aria-hidden="true">
+                      <svg class="media-fallback__dial" viewBox="0 0 120 120" fill="none">
+                        <rect x="18" y="18" width="84" height="84" stroke="#C9A96E" stroke-width="1"/>
+                        <circle cx="60" cy="60" r="34" stroke="#F4F3EF" stroke-opacity="0.35" stroke-width="0.8"/>
+                        <line x1="60" y1="60" x2="60" y2="32" stroke="#F4F3EF" stroke-width="1.3"/>
+                        <line x1="60" y1="60" x2="82" y2="60" stroke="#C9A96E" stroke-width="1.2"/>
+                      </svg>
+                      <span class="media-fallback__ref">VYROX WATCH</span>
+                    </div>
+                  </div>
+                  <div class="hero-glass-sheen" id="heroGlassSheen" aria-hidden="true"></div>
+                </div>
+
+                <!-- Layer Front (Z: +60px): Live Ticking Horology Reticle Ring -->
+                <div class="hero-3d-front" aria-hidden="true">
+                  <svg class="hero-clock-svg" viewBox="0 0 420 420" fill="none">
+                    <circle cx="210" cy="210" r="196" stroke="#F4F3EF" stroke-opacity="0.16" stroke-width="0.75"/>
+                    <line x1="210" y1="4" x2="210" y2="20" stroke="#C9A96E" stroke-width="1.2"/>
+                    <line x1="210" y1="400" x2="210" y2="416" stroke="#C9A96E" stroke-width="1.2"/>
+                    <line x1="4" y1="210" x2="20" y2="210" stroke="#C9A96E" stroke-width="1.2"/>
+                    <line x1="400" y1="210" x2="416" y2="210" stroke="#C9A96E" stroke-width="1.2"/>
+                    <g id="heroHourMarker" transform="rotate(0 210 210)">
+                      <line x1="210" y1="14" x2="210" y2="30" stroke="#F4F3EF" stroke-width="2"/>
+                    </g>
+                    <g id="heroMinMarker" transform="rotate(0 210 210)">
+                      <line x1="210" y1="14" x2="210" y2="36" stroke="#C9A96E" stroke-width="1.4"/>
+                    </g>
+                    <g id="heroSecMarker" transform="rotate(0 210 210)">
+                      <circle cx="210" cy="14" r="3" fill="#C9A96E"/>
+                      <line x1="210" y1="14" x2="210" y2="42" stroke="#C9A96E" stroke-opacity="0.7" stroke-width="0.9"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__footer">
+        <div class="container hero__footer-inner">
+          <div class="hero-telemetry">
+            <button type="button" class="hero-icon-toggle" id="motionToggleBtn" aria-pressed="false" aria-label="Jeda animasi latar">
+              <svg id="motionPauseIcon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <rect x="2" y="1.5" width="2.5" height="9" fill="currentColor"/>
+                <rect x="7.5" y="1.5" width="2.5" height="9" fill="currentColor"/>
+              </svg>
+              <svg id="motionPlayIcon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" style="display: none;">
+                <polygon points="2.5,1.5 10.5,6 2.5,10.5" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          <a href="#our-story" class="hero-scroll-cue" data-scroll-target="#our-story">
+            <span>SCROLL TO EXPLORE</span>
+            <span class="hero-scroll-cue__line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         02. OUR STORY (Editorial Asymmetry + Scroll-Linked Parallax Mark)
+         ====================================================================== -->
+    <section class="section story" id="our-story" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="story__grid">
+          <div class="story__watermark-col" aria-hidden="true">
+            <span class="story__parallax-num" id="storyParallaxNum">02</span>
+          </div>
+
+          <div data-reveal>
+            <p class="section-index">OUR STORY</p>
+            <h2 class="display-title story__title" id="story-heading">
+              MORE THAN<br><em>JUST A WATCH.</em>
+            </h2>
+            <p class="story__paragraph">
+              VYROX hadir untuk menghadirkan jam tangan dengan desain modern, nyaman digunakan, dan mudah dipadukan dengan berbagai gaya. Setiap koleksi dirancang untuk menemani aktivitas sehari-hari sekaligus menjadi bagian dari identitas pemakainya.
+            </p>
+            <div class="story__pillars">
+              <div class="story__pillar">
+                <span class="story__pillar-text">Desain Modern &amp; Proporsional</span>
+              </div>
+              <div class="story__pillar">
+                <span class="story__pillar-text">Nyaman untuk Aktivitas Harian</span>
+              </div>
+              <div class="story__pillar">
+                <span class="story__pillar-text">Mudah Dipadukan Berbagai Gaya</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story__plate-wrap" id="storyParallaxPlate" data-reveal>
+            <div class="media-frame media-frame--matte media-frame--matte-editorial story__plate">
+              <div class="matte-aperture">
+                <img
+                  src="images/j6.jpeg"
+                  alt="VYROX Minimal Collection mesh silver dial putih dalam sudut arsitektural"
+                  width="736"
+                  height="736"
+                  loading="lazy"
+                  data-config-img="j6"
+                >
+                <div class="media-fallback" aria-hidden="true">
+                  <svg class="media-fallback__dial" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="46" stroke="#09090B" stroke-width="1"/>
+                    <line x1="60" y1="60" x2="60" y2="28" stroke="#09090B" stroke-width="1.3"/>
+                    <line x1="60" y1="60" x2="84" y2="60" stroke="#4E4C47" stroke-width="1.1"/>
+                  </svg>
+                  <span class="media-fallback__ref">VYROX WATCH</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03. OUR COLLECTION : STICKY-PIN 3D PRODUCT SHOWCASE (420vh Desktop)
+         ====================================================================== -->
+    <section class="collection-pin-section" id="collection" aria-labelledby="collection-heading">
+      <h2 class="sr-only" id="collection-heading">Our Collection: 3D Interactive Watch Showcase</h2>
+
+      <div class="pin-track" id="pinTrack">
+        <div class="pin-stage" id="pinStage">
+          <div class="pin-stage__aura" id="pinStageAura" aria-hidden="true"></div>
+
+          <div class="container pin-stage__inner">
+            <!-- Top Stage Bar -->
+            <div class="pin-top-meta">
+              <p class="section-index">OUR COLLECTION</p>
+              <p class="pin-stage-counter">
+                <strong id="pinStageNumber">01</strong> / 04
+              </p>
+            </div>
+
+            <!-- Main 2-Column Editorial + 3D Exploded Multi-Layer Stage -->
+            <div class="pin-content-grid">
+              <!-- Editorial Copy Crossfade Stack -->
+              <div class="pin-copy-stack" aria-live="polite">
+                <article class="pin-copy-slide is-active" data-pin-copy="0">
+                  <h3 class="pin-copy-slide__title">CLASSIC COLLECTION</h3>
+                  <p class="pin-copy-slide__desc">Desain formal dan timeless.</p>
+                  <div class="pin-copy-slide__meta">
+                    <button type="button" class="btn btn--gold-outline" data-jump-series="classic">LIHAT KOLEKSI</button>
+                  </div>
+                </article>
+
+                <article class="pin-copy-slide" data-pin-copy="1">
+                  <h3 class="pin-copy-slide__title">SPORT COLLECTION</h3>
+                  <p class="pin-copy-slide__desc">Tampilan sporty untuk aktivitas dinamis.</p>
+                  <div class="pin-copy-slide__meta">
+                    <button type="button" class="btn btn--gold-outline" data-jump-series="sport">LIHAT KOLEKSI</button>
+                  </div>
+                </article>
+
+                <article class="pin-copy-slide" data-pin-copy="2">
+                  <h3 class="pin-copy-slide__title">ELEGANCE COLLECTION</h3>
+                  <p class="pin-copy-slide__desc">Desain ramping dan elegan.</p>
+                  <div class="pin-copy-slide__meta">
+                    <button type="button" class="btn btn--gold-outline" data-jump-series="elegance">LIHAT KOLEKSI</button>
+                  </div>
+                </article>
+
+                <article class="pin-copy-slide" data-pin-copy="3">
+                  <h3 class="pin-copy-slide__title">MINIMAL COLLECTION</h3>
+                  <p class="pin-copy-slide__desc">Desain sederhana untuk penggunaan sehari-hari.</p>
+                  <div class="pin-copy-slide__meta">
+                    <button type="button" class="btn btn--gold-outline" data-jump-series="minimal">LIHAT KOLEKSI</button>
+                  </div>
+                </article>
+              </div>
+
+              <!-- 5-Layer CSS 3D Exploded Horology Stage -->
+              <div class="pin-3d-viewport">
+                <div class="pin-3d-world" id="pin3dWorld">
+                  <!-- Layer 0 (Z -130px): Clean Geometric Horology Rings -->
+                  <div class="pin-layer pin-layer--0" id="pinLayer0" aria-hidden="true">
+                    <svg viewBox="0 0 600 600" width="100%" height="100%" fill="none">
+                      <circle cx="300" cy="300" r="286" stroke="#F4F3EF" stroke-opacity="0.1" stroke-width="1"/>
+                      <circle cx="300" cy="300" r="264" stroke="#C9A96E" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 9"/>
+                      <circle cx="300" cy="300" r="230" stroke="#F4F3EF" stroke-opacity="0.09" stroke-width="0.75"/>
+                      <line x1="300" y1="8" x2="300" y2="592" stroke="#F4F3EF" stroke-opacity="0.06" stroke-width="1"/>
+                      <line x1="8" y1="300" x2="592" y2="300" stroke="#F4F3EF" stroke-opacity="0.06" stroke-width="1"/>
+                    </svg>
+                  </div>
+
+                  <!-- Layer 1 (Z -50px): Counter-Rotating Metallic Bevel & Roman Markers -->
+                  <div class="pin-layer pin-layer--1" id="pinLayer1" aria-hidden="true">
+                    <svg viewBox="0 0 500 500" width="100%" height="100%" fill="none">
+                      <circle cx="250" cy="250" r="232" stroke="#C9A96E" stroke-opacity="0.45" stroke-width="1.2"/>
+                      <circle cx="250" cy="250" r="214" stroke="#F4F3EF" stroke-opacity="0.18" stroke-width="0.8"/>
+                      <text x="250" y="34" text-anchor="middle" fill="#F4F3EF" font-family="Cormorant Garamond, serif" font-size="18" letter-spacing="2">XII</text>
+                      <text x="468" y="256" text-anchor="middle" fill="#F4F3EF" font-family="Cormorant Garamond, serif" font-size="18" letter-spacing="2">III</text>
+                      <text x="250" y="478" text-anchor="middle" fill="#F4F3EF" font-family="Cormorant Garamond, serif" font-size="18" letter-spacing="2">VI</text>
+                      <text x="32" y="256" text-anchor="middle" fill="#F4F3EF" font-family="Cormorant Garamond, serif" font-size="18" letter-spacing="2">IX</text>
+                    </svg>
+                  </div>
+
+                  <!-- Layer 2 (Z 0px): Active Watch 3D Monolith Stack -->
+                  <div class="pin-layer pin-layer--2" id="pinLayer2">
+                    <!-- Stage 1: Classic (j2 dark stone) -->
+                    <div class="pin-watch-card is-active" data-pin-card="0">
+                      <div class="media-frame media-frame--dark">
+                        <img src="images/j2.jpeg" alt="Classic Collection VYROX" width="736" height="736" loading="lazy" data-config-img="j2">
+                        <div class="media-fallback" aria-hidden="true">
+                          <span class="media-fallback__ref">CLASSIC COLLECTION</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Stage 2: Sport (j7 dark stone) -->
+                    <div class="pin-watch-card" data-pin-card="1">
+                      <div class="media-frame media-frame--dark">
+                        <img src="images/j7.jpeg" alt="Sport Collection VYROX" width="736" height="736" loading="lazy" data-config-img="j7">
+                        <div class="media-fallback" aria-hidden="true">
+                          <span class="media-fallback__ref">SPORT COLLECTION</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Stage 3: Elegance (j5 gallery matte #EAE7E1) -->
+                    <div class="pin-watch-card" data-pin-card="2">
+                      <div class="media-frame media-frame--matte">
+                        <div class="matte-aperture">
+                          <img src="images/j5.jpeg" alt="Elegance Collection VYROX" width="736" height="736" loading="lazy" data-config-img="j5">
+                          <div class="media-fallback" aria-hidden="true">
+                            <span class="media-fallback__ref">ELEGANCE COLLECTION</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Stage 4: Minimal (j6 gallery matte editorial #EAE7E1) -->
+                    <div class="pin-watch-card" data-pin-card="3">
+                      <div class="media-frame media-frame--matte media-frame--matte-editorial">
+                        <div class="matte-aperture">
+                          <img src="images/j6.jpeg" alt="Minimal Collection VYROX" width="736" height="736" loading="lazy" data-config-img="j6">
+                          <div class="media-fallback" aria-hidden="true">
+                            <span class="media-fallback__ref">MINIMAL COLLECTION</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Layer 3 (Z +55px): Diagonal Sapphire Glass Reflection Sheen -->
+                  <div class="pin-layer pin-layer--3" id="pinLayer3" aria-hidden="true">
+                    <div class="pin-sapphire-sheen" id="pinSapphireSheen"></div>
+                  </div>
+
+                  <!-- Layer 4 (Z +95px): Minimalist Corner Alignment Hairlines -->
+                  <div class="pin-layer pin-layer--4" id="pinLayer4" aria-hidden="true">
+                    <svg viewBox="0 0 400 400" width="100%" height="100%" fill="none">
+                      <polyline points="20,44 20,20 44,20" stroke="#C9A96E" stroke-opacity="0.58" stroke-width="1"/>
+                      <polyline points="356,20 380,20 380,44" stroke="#C9A96E" stroke-opacity="0.58" stroke-width="1"/>
+                      <polyline points="20,356 20,380 44,380" stroke="#F4F3EF" stroke-opacity="0.32" stroke-width="1"/>
+                      <polyline points="356,380 380,380 380,356" stroke="#F4F3EF" stroke-opacity="0.32" stroke-width="1"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Sticky HUD -->
+            <div class="pin-hud-bottom">
+              <div class="pin-hud-progress">
+                <div class="pin-hud-bar" aria-hidden="true">
+                  <div class="pin-hud-bar__fill" id="pinHudBarFill"></div>
+                </div>
+              </div>
+
+              <div class="pin-mobile-dots" aria-label="Pilih stage koleksi">
+                <button type="button" class="pin-mobile-dot is-active" data-pin-jump="0" aria-label="Stage 1 Classic">01</button>
+                <button type="button" class="pin-mobile-dot" data-pin-jump="1" aria-label="Stage 2 Sport">02</button>
+                <button type="button" class="pin-mobile-dot" data-pin-jump="2" aria-label="Stage 3 Elegance">03</button>
+                <button type="button" class="pin-mobile-dot" data-pin-jump="3" aria-label="Stage 4 Minimal">04</button>
+              </div>
+
+              <button type="button" class="pin-skip-btn" data-scroll-target="#best-sellers">
+                <span>LEWATI KE KATALOG</span>
+                <span aria-hidden="true">&#8595;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Vertical Clickable Progress Rail (Desktop & Tablet) -->
+          <nav class="pin-rail" aria-label="Stage Koleksi 3D">
+            <button type="button" class="pin-rail__btn is-active" data-pin-jump="0" aria-current="step">
+              <span>01</span>
+              <span class="pin-rail__line" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="pin-rail__btn" data-pin-jump="1">
+              <span>02</span>
+              <span class="pin-rail__line" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="pin-rail__btn" data-pin-jump="2">
+              <span>03</span>
+              <span class="pin-rail__line" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="pin-rail__btn" data-pin-jump="3">
+              <span>04</span>
+              <span class="pin-rail__line" aria-hidden="true"></span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04. BEST SELLERS (Editorial Asymmetric Grid + 3D Tilt + Quick-View Modal)
+         ====================================================================== -->
+    <section class="section best-sellers" id="best-sellers" aria-labelledby="best-sellers-heading">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-index">BEST SELLERS</p>
+          <div class="section-header__row">
+            <h2 class="section-header__title" id="best-sellers-heading">
+              Most Coveted <em>Timepieces.</em>
+            </h2>
+            <p class="section-header__note">
+              Empat koleksi unggulan VYROX WATCH. Buka detail produk untuk melihat sudut foto dan memesan langsung melalui WhatsApp.
+            </p>
+          </div>
+        </header>
+
+        <div class="filter-bar" role="group" aria-label="Filter Koleksi Best Sellers">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">SEMUA</button>
+          <button type="button" class="filter-btn" data-filter="classic" aria-pressed="false">CLASSIC</button>
+          <button type="button" class="filter-btn" data-filter="sport" aria-pressed="false">SPORT</button>
+          <button type="button" class="filter-btn" data-filter="elegance" aria-pressed="false">ELEGANCE</button>
+          <button type="button" class="filter-btn" data-filter="minimal" aria-pressed="false">MINIMAL</button>
+        </div>
+
+        <div class="products-grid is-asymmetric" id="productsGrid" aria-live="polite">
+          <!-- Populated cleanly from VYROX_PRODUCTS & VYROX_CONFIG -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05. THE DETAILS (Interactive Technical Watch SVG + 1px Spec Index)
+         ====================================================================== -->
+    <section class="section details" id="our-details" aria-labelledby="details-heading">
+      <div class="container">
+        <div class="details__grid">
+          <div class="details__left" data-reveal>
+            <p class="section-index">THE DETAILS</p>
+            <h2 class="display-title details__title" id="details-heading">
+              THE ART OF<br><em>TIMEPIECES.</em>
+            </h2>
+
+            <!-- Interactive Watch Anatomy SVG Diagram -->
+            <div class="anatomy-panel">
+              <div class="anatomy-panel__top">
+                <span class="anatomy-panel__active" id="anatomyActiveLabel">Material Casing &amp; Strap</span>
+              </div>
+
+              <svg class="anatomy-svg" viewBox="0 0 420 340" fill="none" role="img" aria-label="Diagram bagian jam tangan VYROX">
+                <rect x="174" y="18" width="72" height="58" stroke="#F4F3EF" stroke-opacity="0.22" stroke-width="1"/>
+                <rect x="174" y="264" width="72" height="58" stroke="#F4F3EF" stroke-opacity="0.22" stroke-width="1"/>
+                <circle cx="210" cy="170" r="88" stroke="#F4F3EF" stroke-opacity="0.26" stroke-width="1"/>
+                <circle cx="210" cy="170" r="74" stroke="#F4F3EF" stroke-opacity="0.18" stroke-width="0.9"/>
+                <rect x="298" y="157" width="12" height="26" stroke="#F4F3EF" stroke-opacity="0.28" stroke-width="1"/>
+
+                <g class="anatomy-zone is-highlighted" data-anatomy-zone="1">
+                  <rect class="zone-stroke" x="174" y="18" width="72" height="58" stroke-width="1.2"/>
+                  <rect class="zone-stroke" x="174" y="264" width="72" height="58" stroke-width="1.2"/>
+                  <polyline class="zone-stroke" points="174,46 94,46 66,46" stroke-width="1"/>
+                  <circle class="zone-dot" cx="174" cy="46" r="3"/>
+                  <text class="zone-text" x="14" y="50" font-family="JetBrains Mono, monospace" font-size="10">STRAP</text>
+                </g>
+
+                <g class="anatomy-zone" data-anatomy-zone="2">
+                  <circle class="zone-stroke" cx="210" cy="170" r="34" stroke-dasharray="4 4" stroke-width="1.2"/>
+                  <circle class="zone-stroke" cx="210" cy="170" r="10" stroke-width="1.2"/>
+                  <line class="zone-stroke" x1="210" y1="170" x2="210" y2="122" stroke-width="1.3"/>
+                  <line class="zone-stroke" x1="210" y1="170" x2="246" y2="170" stroke-width="1.2"/>
+                  <polyline class="zone-stroke" points="236,154 328,108 352,108" stroke-width="1"/>
+                  <circle class="zone-dot" cx="236" cy="154" r="3"/>
+                  <text class="zone-text" x="356" y="112" font-family="JetBrains Mono, monospace" font-size="10">MESIN</text>
+                </g>
+
+                <g class="anatomy-zone" data-anatomy-zone="3">
+                  <line class="zone-stroke" x1="122" y1="170" x2="298" y2="170" stroke-dasharray="3 4" stroke-width="1.1"/>
+                  <line class="zone-stroke" x1="122" y1="158" x2="122" y2="182" stroke-width="1.2"/>
+                  <line class="zone-stroke" x1="298" y1="158" x2="298" y2="182" stroke-width="1.2"/>
+                  <polyline class="zone-stroke" points="122,170 84,170" stroke-width="1"/>
+                  <circle class="zone-dot" cx="122" cy="170" r="3"/>
+                  <text class="zone-text" x="14" y="174" font-family="JetBrains Mono, monospace" font-size="10">DIAMETER</text>
+                </g>
+
+                <g class="anatomy-zone" data-anatomy-zone="4">
+                  <circle class="zone-stroke" cx="210" cy="170" r="74" stroke-width="1.3"/>
+                  <line class="zone-stroke" x1="162" y1="130" x2="196" y2="112" stroke-width="1"/>
+                  <line class="zone-stroke" x1="168" y1="146" x2="212" y2="122" stroke-width="0.9"/>
+                  <polyline class="zone-stroke" points="164,120 96,104 66,104" stroke-width="1"/>
+                  <circle class="zone-dot" cx="164" cy="120" r="3"/>
+                  <text class="zone-text" x="14" y="108" font-family="JetBrains Mono, monospace" font-size="10">KACA</text>
+                </g>
+
+                <g class="anatomy-zone" data-anatomy-zone="5">
+                  <circle class="zone-stroke" cx="210" cy="170" r="88" stroke-width="1.4"/>
+                  <polyline class="zone-stroke" points="282,118 332,62 352,62" stroke-width="1"/>
+                  <circle class="zone-dot" cx="282" cy="118" r="3"/>
+                  <text class="zone-text" x="356" y="66" font-family="JetBrains Mono, monospace" font-size="10">WARNA</text>
+                </g>
+
+                <g class="anatomy-zone" data-anatomy-zone="6">
+                  <rect class="zone-stroke" x="298" y="157" width="12" height="26" stroke-width="1.4"/>
+                  <polyline class="zone-stroke" points="310,170 342,196 352,196" stroke-width="1"/>
+                  <circle class="zone-dot" cx="310" cy="170" r="3"/>
+                  <text class="zone-text" x="356" y="200" font-family="JetBrains Mono, monospace" font-size="10">PERAWATAN</text>
+                </g>
+
+                <g class="anatomy-zone" data-anatomy-zone="7">
+                  <circle class="zone-stroke" cx="210" cy="170" r="62" stroke-dasharray="2 5" stroke-width="1.2"/>
+                  <polyline class="zone-stroke" points="256,226 322,276 352,276" stroke-width="1"/>
+                  <circle class="zone-dot" cx="256" cy="226" r="3"/>
+                  <text class="zone-text" x="356" y="280" font-family="JetBrains Mono, monospace" font-size="10">GARANSI</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="details__transparency">
+              Spesifikasi akhir setiap seri menyesuaikan produk aktual dan keterangan pemasok pada saat pemesanan.
+            </div>
+          </div>
+
+          <div class="spec-sheet" id="specAccordion" data-reveal>
+            <article class="spec-item is-open" data-spec-zone="1" data-spec-title="Material Casing &amp; Strap">
+              <h3>
+                <button type="button" class="spec-item__trigger" aria-expanded="true" aria-controls="spec-panel-1" id="spec-trigger-1">
+                  <span class="spec-item__heading">
+                    <span class="spec-item__label">Material Casing &amp; Strap</span>
+                    <span class="spec-item__summary">Alloy / Stainless Steel pilihan dengan strap Steel Link, Mesh, atau Silicone Sport.</span>
+                  </span>
+                  <span class="spec-item__icon" aria-hidden="true">-</span>
+                </button>
+              </h3>
+              <div class="spec-item__panel" id="spec-panel-1" role="region" aria-labelledby="spec-trigger-1">
+                <div class="spec-item__panel-inner">
+                  <p class="spec-item__detail">
+                    Setiap seri menyesuaikan material dengan peruntukan gayanya: rantai steel terintegrasi untuk tampilan formal, strap karet silicone untuk aktivitas dinamis, dan strap mesh ringan untuk siluet ramping harian.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="spec-item" data-spec-zone="2" data-spec-title="Jenis Mesin">
+              <h3>
+                <button type="button" class="spec-item__trigger" aria-expanded="false" aria-controls="spec-panel-2" id="spec-trigger-2">
+                  <span class="spec-item__heading">
+                    <span class="spec-item__label">Jenis Mesin</span>
+                    <span class="spec-item__summary">Quartz Movement praktis dengan akurasi stabil dan perawatan ringkas.</span>
+                  </span>
+                  <span class="spec-item__icon" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="spec-item__panel" id="spec-panel-2" role="region" aria-labelledby="spec-trigger-2">
+                <div class="spec-item__panel-inner">
+                  <p class="spec-item__detail">
+                    Mengutamakan kemudahan pemakaian sehari-hari tanpa penyetelan ulang berkala. Detail kaliber dan fitur sub-dial tiap model mengikuti spesifikasi aktual dari pemasok.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="spec-item" data-spec-zone="3" data-spec-title="Ukuran Diameter">
+              <h3>
+                <button type="button" class="spec-item__trigger" aria-expanded="false" aria-controls="spec-panel-3" id="spec-trigger-3">
+                  <span class="spec-item__heading">
+                    <span class="spec-item__label">Ukuran Diameter</span>
+                    <span class="spec-item__summary">Rentang proporsional sekitar 36mm sampai 44mm untuk pergelangan pria dan wanita.</span>
+                  </span>
+                  <span class="spec-item__icon" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="spec-item__panel" id="spec-panel-3" role="region" aria-labelledby="spec-trigger-3">
+                <div class="spec-item__panel-inner">
+                  <p class="spec-item__detail">
+                    Ukuran diameter bervariasi antara seri ramping (Elegance dan Minimal) hingga siluet tegas (Classic dan Sport). Dimensi pasti per seri dikonfirmasi sebelum transaksi.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="spec-item" data-spec-zone="4" data-spec-title="Jenis Kaca">
+              <h3>
+                <button type="button" class="spec-item__trigger" aria-expanded="false" aria-controls="spec-panel-4" id="spec-trigger-4">
+                  <span class="spec-item__heading">
+                    <span class="spec-item__label">Jenis Kaca</span>
+                    <span class="spec-item__summary">Mineral Glass jernih untuk keterbacaan dial dalam pemakaian harian.</span>
+                  </span>
+                  <span class="spec-item__icon" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="spec-item__panel" id="spec-panel-4" role="region" aria-labelledby="spec-trigger-4">
+                <div class="spec-item__panel-inner">
+                  <p class="spec-item__detail">
+                    Melindungi dial dari debu dan gesekan ringan aktivitas sehari-hari sambil mempertahankan kejernihan indeks waktu.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="spec-item" data-spec-zone="5" data-spec-title="Pilihan Warna">
+              <h3>
+                <button type="button" class="spec-item__trigger" aria-expanded="false" aria-controls="spec-panel-5" id="spec-trigger-5">
+                  <span class="spec-item__heading">
+                    <span class="spec-item__label">Pilihan Warna</span>
+                    <span class="spec-item__summary">Obsidian Black, Brushed Silver, Rose Gold, dan Classic White Dial.</span>
+                  </span>
+                  <span class="spec-item__icon" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="spec-item__panel" id="spec-panel-5" role="region" aria-labelledby="spec-trigger-5">
+                <div class="spec-item__panel-inner">
+                  <p class="spec-item__detail">
+                    Palet netral dan metalik hangat dipilih agar mudah dipadukan dengan busana kerja, kasual, maupun acara formal. Ketersediaan warna mengikuti stok pemasok.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="spec-item" data-spec-zone="6" data-spec-title="Cara Perawatan">
+              <h3>
+                <button type="button" class="spec-item__trigger" aria-expanded="false" aria-controls="spec-panel-6" id="spec-trigger-6">
+                  <span class="spec-item__heading">
+                    <span class="spec-item__label">Cara Perawatan</span>
+                    <span class="spec-item__summary">Lap kering setelah pemakaian dan hindari paparan parfum atau bahan kimia langsung.</span>
+                  </span>
+                  <span class="spec-item__icon" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="spec-item__panel" id="spec-panel-6" role="region" aria-labelledby="spec-trigger-6">
+                <div class="spec-item__panel-inner">
+                  <p class="spec-item__detail">
+                    Simpan jam tangan di tempat kering dan jauh dari benturan keras atau medan magnet kuat agar kilau lapisan casing dan ketepatan jarum tetap terjaga.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="spec-item" data-spec-zone="7" data-spec-title="Garansi">
+              <h3>
+                <button type="button" class="spec-item__trigger" aria-expanded="false" aria-controls="spec-panel-7" id="spec-trigger-7">
+                  <span class="spec-item__heading">
+                    <span class="spec-item__label">Garansi</span>
+                    <span class="spec-item__summary">Cakupan garansi mesin mengikuti ketentuan resmi produk dan pemasok.</span>
+                  </span>
+                  <span class="spec-item__icon" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="spec-item__panel" id="spec-panel-7" role="region" aria-labelledby="spec-trigger-7">
+                <div class="spec-item__panel-inner">
+                  <p class="spec-item__detail">
+                    Informasi masa berlaku dan syarat klaim garansi disampaikan secara transparan sebelum pembayaran diselesaikan sesuai ketentuan pemasok tiap seri.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         06. BEHIND THE COLLECTION (4-Stage Horology Fulfillment Timeline)
+         ====================================================================== -->
+    <section class="section process" id="behind-the-collection" aria-labelledby="process-heading">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-index">BEHIND THE COLLECTION</p>
+          <div class="section-header__row">
+            <h2 class="section-header__title" id="process-heading">
+              Our Commitment to <em>Quality.</em>
+            </h2>
+            <p class="section-header__note">
+              Empat tahapan penanganan pesanan sebelum setiap jam tangan VYROX diterima pelanggan.
+            </p>
+          </div>
+        </header>
+
+        <ol class="process__grid">
+          <li class="process-step" data-reveal>
+            <div class="process-step__top">
+              <span class="process-step__num">01</span>
+            </div>
+            <h3 class="process-step__title">Product Selection</h3>
+            <p class="process-step__desc">Memilih produk secara selektif dari pemasok sesuai standar desain dan kenyamanan VYROX.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <div class="process-step__top">
+              <span class="process-step__num">02</span>
+            </div>
+            <h3 class="process-step__title">Quality Check</h3>
+            <p class="process-step__desc">Memeriksa kondisi fisik, ketepatan jarum, dan fungsi produk secara menyeluruh sebelum dikemas.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <div class="process-step__top">
+              <span class="process-step__num">03</span>
+            </div>
+            <h3 class="process-step__title">Packaging</h3>
+            <p class="process-step__desc">Mengemas produk dengan rapi dan aman agar siap menjadi koleksi harian maupun hadiah.</p>
+          </li>
+          <li class="process-step" data-reveal>
+            <div class="process-step__top">
+              <span class="process-step__num">04</span>
+            </div>
+            <h3 class="process-step__title">Shipping</h3>
+            <p class="process-step__desc">Mengirim pesanan kepada pelanggan dengan koordinasi resi yang jelas dan terpantau.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         07. SPECIAL OFFER : COUPLE WATCH BUNDLE (Opposing 3D Diptych)
+         ====================================================================== -->
+    <section class="special-offer" id="special-offer" aria-labelledby="offer-heading">
+      <div class="container">
+        <div class="offer__grid">
+          <!-- Opposing 3D Diptych (Live-Updates when selects change; defaults: SPORT X02 j7 + ELEGANCE W03 j5) -->
+          <div class="offer__diptych-scene" data-reveal>
+            <div class="offer__plate-card offer__plate-card--left" id="bundlePlate1">
+              <!-- Hydrated dynamically -->
+            </div>
+
+            <span class="offer__ampersand" aria-hidden="true">&amp;</span>
+
+            <div class="offer__plate-card offer__plate-card--right" id="bundlePlate2">
+              <!-- Hydrated dynamically -->
+            </div>
+          </div>
+
+          <div data-reveal>
+            <p class="section-index">SPECIAL OFFER</p>
+            <h2 class="display-title offer__title" id="offer-heading">
+              MAKE TIME<br><em>TOGETHER.</em>
+            </h2>
+            <p class="offer__desc">
+              Padukan dua jam tangan pilihan dalam <strong>Couple Watch Bundle</strong> untuk melengkapi momen spesial bersama pasangan. Pilih kombinasi model dari empat seri VYROX di bawah ini.
+            </p>
+
+            <div class="offer__price-box">
+              <span class="offer__price">Rp449.000</span>
+              <span class="offer__price-note">untuk 2 jam tangan</span>
+            </div>
+
+            <div class="bundle-picker">
+              <div class="bundle-field">
+                <label for="bundleWatch1">Pilihan Jam Tangan 1</label>
+                <select id="bundleWatch1">
+                  <option value="sport-x02" selected>SPORT X02</option>
+                  <option value="classic-v01">CLASSIC V01</option>
+                  <option value="elegance-w03">ELEGANCE W03</option>
+                  <option value="minimal-v04">MINIMAL V04</option>
+                </select>
+              </div>
+              <div class="bundle-field">
+                <label for="bundleWatch2">Pilihan Jam Tangan 2</label>
+                <select id="bundleWatch2">
+                  <option value="elegance-w03" selected>ELEGANCE W03</option>
+                  <option value="sport-x02">SPORT X02</option>
+                  <option value="classic-v01">CLASSIC V01</option>
+                  <option value="minimal-v04">MINIMAL V04</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="bundle-gift" for="bundleGiftCheck">
+              <input type="checkbox" id="bundleGiftCheck" checked>
+              <span>Sertakan Exclusive Gift Packaging</span>
+            </label>
+
+            <div>
+              <a
+                href="https://wa.me/6289517349309"
+                id="claimOfferBtn"
+                class="btn btn--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+              >
+                CLAIM YOUR OFFER
+              </a>
+            </div>
+
+            <p class="offer__footnote">
+              Harga dan isi paket menyesuaikan ketersediaan stok saat pemesanan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       08. CONTACT VYROX & TRANSPARENT FOOTER
+       ======================================================================== -->
+  <footer class="site-footer" id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="footer-top">
+        <div data-reveal>
+          <p class="section-index">CONTACT VYROX</p>
+          <h2 class="footer-top__lead" id="contact-heading">
+            Start a conversation with our team.
+          </h2>
+          <p class="footer-top__sub">
+            Hubungi tim VYROX WATCH untuk pengecekan stok, rekomendasi model, maupun pemesanan Couple Watch Bundle.
+          </p>
+        </div>
+
+        <div class="contact-grid" data-reveal>
+          <div class="contact-cell">
+            <span class="contact-cell__label">WhatsApp</span>
+            <a id="contactWhatsappLink" href="https://wa.me/6289517349309" target="_blank" rel="noopener noreferrer" class="contact-cell__value">+62 895-1734-9309</a>
+          </div>
+
+          <div class="contact-cell">
+            <span class="contact-cell__label">Instagram</span>
+            <a id="contactInstagramLink" href="https://instagram.com/vyrox.watch" target="_blank" rel="noopener noreferrer" class="contact-cell__value">@vyrox.watch</a>
+          </div>
+
+          <div class="contact-cell">
+            <span class="contact-cell__label">Email</span>
+            <a id="contactEmailLink" href="https://wa.me/6289517349309" target="_blank" rel="noopener noreferrer" class="contact-cell__value">Segera hadir</a>
+          </div>
+
+          <div class="contact-cell">
+            <span class="contact-cell__label">Lokasi</span>
+            <span id="contactLocationText" class="contact-cell__value">Indonesia</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-meta">
+          <p class="footer-copyright">&copy; 2026 VYROX WATCH. TIME DEFINES YOUR STYLE.</p>
+        </div>
+        <div class="footer-policies" aria-label="Informasi Layanan">
+          <button type="button" class="footer-policy-btn" data-open-policy="pembayaran">Metode Pembayaran</button>
+          <span class="footer-policy-sep" aria-hidden="true">&bull;</span>
+          <button type="button" class="footer-policy-btn" data-open-policy="pengiriman">Pengiriman</button>
+          <span class="footer-policy-sep" aria-hidden="true">&bull;</span>
+          <button type="button" class="footer-policy-btn" data-open-policy="retur">Kebijakan Retur</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PRODUCT QUICK-VIEW MODAL (With Dual-Angle Gallery Switcher)
+       ======================================================================== -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal="productModal"></div>
+    <div class="modal__dialog">
+      <div class="modal__bar">
+        <span class="modal__bar-code">DETAIL PRODUK</span>
+        <button type="button" class="modal__close" data-close-modal="productModal" aria-label="Tutup detail produk">CLOSE</button>
+      </div>
+      <div class="modal__body">
+        <div class="modal__media-col">
+          <div id="modalMediaHost" class="modal__media-frame"></div>
+          <div class="modal__gallery-switcher" id="modalGallerySwitcher" role="group" aria-label="Pilih sudut foto produk">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+        <div class="modal__info-col">
+          <div>
+            <p class="mono-label" style="color: var(--accent-gold); margin-bottom: 0.35rem;" id="modalProductSeries">CLASSIC COLLECTION</p>
+            <h2 class="modal__title" id="modalProductTitle">CLASSIC V01</h2>
+          </div>
+
+          <div class="modal__price-row">
+            <span class="modal__price" id="modalProductPrice">Rp249.000</span>
+          </div>
+
+          <p class="modal__desc" id="modalProductDesc"></p>
+
+          <dl class="modal__specs" id="modalProductSpecs"></dl>
+
+          <p class="modal__disclaimer">
+            Spesifikasi akhir dan ketersediaan stok dikonfirmasi saat pemesanan.
+          </p>
+
+          <div class="modal__actions">
+            <a id="modalOrderBtn" href="https://wa.me/6289517349309" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+              PESAN VIA WHATSAPP
+            </a>
+            <button type="button" id="modalBundleJumpBtn" class="btn btn--ghost">
+              COUPLE BUNDLE
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       POLICY & ORDER TRANSPARENCY MODAL (3 Interactive Tabs)
+       ======================================================================== -->
+  <div class="modal" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal="policyModal"></div>
+    <div class="modal__dialog modal__dialog--narrow">
+      <div class="modal__bar">
+        <span class="modal__bar-code" id="policyModalCode">METODE PEMBAYARAN</span>
+        <button type="button" class="modal__close" data-close-modal="policyModal" aria-label="Tutup informasi kebijakan">CLOSE</button>
+      </div>
+      <div class="dialog-pad">
+        <h2 class="modal__title" id="policyModalTitle">Informasi Layanan &amp; Kebijakan</h2>
+
+        <div class="policy-tabs" role="tablist" aria-label="Pilih topik kebijakan">
+          <button type="button" class="policy-tab is-active" role="tab" aria-selected="true" aria-controls="policy-pembayaran" data-policy-tab="pembayaran">Metode Pembayaran</button>
+          <button type="button" class="policy-tab" role="tab" aria-selected="false" aria-controls="policy-pengiriman" data-policy-tab="pengiriman">Pengiriman</button>
+          <button type="button" class="policy-tab" role="tab" aria-selected="false" aria-controls="policy-retur" data-policy-tab="retur">Kebijakan Retur</button>
+        </div>
+
+        <div class="policy-block is-active" id="policy-pembayaran" role="tabpanel">
+          <h3>Metode Pembayaran</h3>
+          <p>
+            Pilihan pembayaran yang tersedia disampaikan secara jelas oleh tim VYROX saat Anda mengonfirmasi pesanan melalui WhatsApp.
+          </p>
+        </div>
+
+        <div class="policy-block" id="policy-pengiriman" role="tabpanel">
+          <h3>Pengiriman</h3>
+          <p>
+            Setiap pesanan melewati tahap pemeriksaan kualitas dan pengemasan rapi sebelum dikirim. Pilihan kurir, estimasi pengiriman, dan nomor resi dikonfirmasi setelah pesanan diproses.
+          </p>
+        </div>
+
+        <div class="policy-block" id="policy-retur" role="tabpanel">
+          <h3>Kebijakan Retur</h3>
+          <p>
+            Ketentuan pengembalian maupun garansi mesin mengikuti ketentuan pemasok resmi dan disampaikan secara transparan sebelum pembayaran diselesaikan.
+          </p>
+        </div>
+
+        <a id="policyWhatsappBtn" href="https://wa.me/6289517349309" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+          TANYA VIA WHATSAPP
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Polite Notification Toast -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ========================================================================
+       VYROX_CONFIG : KONFIGURASI TERPUSAT ASET GAMBAR & KONTAK
+       ========================================================================
+       Panduan Wix Embed HTML / Pembaruan Aset:
+       - Ganti path di VYROX_CONFIG.images dengan URL Wix Media Manager atau path lokal.
+       - Saat ini diarahkan ke folder lokal 'images/j1.jpeg'..'images/j7.jpeg'
+         (dilengkapi fallback otomatis ke 'assets/images/j*.jpeg' dan dial SVG).
+       - Set autoCropLetterbox: true untuk otomatis memotong garis hitam atas-bawah
+         jika gambar yang dipakai masih berupa screenshot tinggi (aspect > 1.55).
+       ======================================================================== */
+    const VYROX_CONFIG = {
+      autoCropLetterbox: true,
+      images: {
+        j1: 'images/j1.jpeg',
+        j2: 'images/j2.jpeg',
+        j3: 'images/j3.jpeg',
+        j4: 'images/j4.jpeg',
+        j5: 'images/j5.jpeg',
+        j6: 'images/j6.jpeg',
+        j7: 'images/j7.jpeg'
+      },
+      contact: {
+        instagramHandle: '@vyrox.watch',
+        instagramUrl: 'https://instagram.com/vyrox.watch',
+        whatsappNumber: '6289517349309',
+        whatsappDisplay: '+62 895-1734-9309',
+        email: '',
+        location: 'Indonesia'
+      }
+    };
+
+    /* ========================================================================
+       METADATA KARAKTER FOTO & KATALOG PRODUK BEST SELLERS
+       ======================================================================== */
+    const IMAGE_META = {
+      j1: { tone: 'light', editorial: false, label: 'SPORT CHRONO SILICONE', slot: 'j1.jpeg' },
+      j2: { tone: 'dark',  editorial: false, label: 'STEEL BLACK DIAL', slot: 'j2.jpeg' },
+      j3: { tone: 'light', editorial: false, label: 'ROSE GOLD MESH', slot: 'j3.jpeg' },
+      j4: { tone: 'light', editorial: false, label: 'SILVER MESH FRONT', slot: 'j4.jpeg' },
+      j5: { tone: 'light', editorial: false, label: 'ROSE GOLD FRONT', slot: 'j5.jpeg' },
+      j6: { tone: 'light', editorial: true,  label: 'ARCHITECTURAL MINIMAL', slot: 'j6.jpeg' },
+      j7: { tone: 'dark',  editorial: false, label: 'MATTE CHRONOGRAPH', slot: 'j7.jpeg' }
+    };
+
+    const VYROX_PRODUCTS = [
+      {
+        id: 'classic-v01',
+        name: 'CLASSIC V01',
+        series: 'classic',
+        seriesLabel: 'CLASSIC COLLECTION',
+        price: 'Rp249.000',
+        primaryImg: 'j2',
+        gallery: [
+          { key: 'j2', label: 'FOTO 1' },
+          { key: 'j4', label: 'FOTO 2' }
+        ],
+        tagline: 'Desain formal dengan rantai baja silver terintegrasi dan dial hitam yang tegas.',
+        description: 'CLASSIC V01 menghadirkan siluet rapi dan abadi bagi pemakai yang menginginkan jam tangan serbaguna untuk suasana kerja formal maupun acara malam.',
+        specs: [
+          { key: 'Material', val: 'Casing & strap metalik / stainless steel pilihan' },
+          { key: 'Mesin', val: 'Quartz Movement praktis & akurat' },
+          { key: 'Diameter', val: 'Proporsional (36mm-44mm)' },
+          { key: 'Kaca', val: 'Mineral Glass jernih untuk harian' },
+          { key: 'Warna', val: 'Brushed Silver & Obsidian Black Dial' }
+        ]
+      },
+      {
+        id: 'sport-x02',
+        name: 'SPORT X02',
+        series: 'sport',
+        seriesLabel: 'SPORT COLLECTION',
+        price: 'Rp279.000',
+        primaryImg: 'j7',
+        gallery: [
+          { key: 'j7', label: 'FOTO 1' },
+          { key: 'j1', label: 'FOTO 2' }
+        ],
+        tagline: 'Kronograf hitam matte dengan strap karet berlubang untuk ritme aktivitas dinamis.',
+        description: 'SPORT X02 memadukan dial kronograf gelap yang berkarakter dengan tali karet ringan, dirancang nyaman untuk jadwal aktif dari pagi hingga malam.',
+        specs: [
+          { key: 'Material', val: 'Casing gelap matte dengan strap karet / silicone sport' },
+          { key: 'Mesin', val: 'Quartz Movement dengan tata letak kronograf' },
+          { key: 'Diameter', val: 'Siluet tegas (36mm-44mm)' },
+          { key: 'Kaca', val: 'Mineral Glass jernih' },
+          { key: 'Warna', val: 'Obsidian Matte Black' }
+        ]
+      },
+      {
+        id: 'elegance-w03',
+        name: 'ELEGANCE W03',
+        series: 'elegance',
+        seriesLabel: 'ELEGANCE COLLECTION',
+        price: 'Rp229.000',
+        primaryImg: 'j5',
+        gallery: [
+          { key: 'j5', label: 'FOTO 1' },
+          { key: 'j3', label: 'FOTO 2' }
+        ],
+        tagline: 'Profil ramping berbalut mesh rose gold dan dial putih bersih.',
+        description: 'ELEGANCE W03 menonjolkan kesederhanaan yang hangat melalui strap mesh rose gold halus dan dial putih lapang yang mudah dipadukan dengan gaya rapi maupun kasual.',
+        specs: [
+          { key: 'Material', val: 'Casing tipis dengan strap mesh rose gold' },
+          { key: 'Mesin', val: 'Quartz Movement hemat daya' },
+          { key: 'Diameter', val: 'Siluet ramping (36mm-44mm)' },
+          { key: 'Kaca', val: 'Mineral Glass jernih' },
+          { key: 'Warna', val: 'Rose Gold & Classic White Dial' }
+        ]
+      },
+      {
+        id: 'minimal-v04',
+        name: 'MINIMAL V04',
+        series: 'minimal',
+        seriesLabel: 'MINIMAL COLLECTION',
+        price: 'Rp239.000',
+        primaryImg: 'j6',
+        gallery: [
+          { key: 'j6', label: 'FOTO 1' },
+          { key: 'j4', label: 'FOTO 2' }
+        ],
+        tagline: 'Garis dial bersih dan strap mesh silver untuk penggunaan sehari-hari.',
+        description: 'MINIMAL V04 menyingkirkan ornamen berlebih demi keterbacaan jernih dan kenyamanan ringan di pergelangan sepanjang hari.',
+        specs: [
+          { key: 'Material', val: 'Casing silver bersih dengan strap mesh silver' },
+          { key: 'Mesin', val: 'Quartz Movement praktis' },
+          { key: 'Diameter', val: 'Proporsional (36mm-44mm)' },
+          { key: 'Kaca', val: 'Mineral Glass jernih' },
+          { key: 'Warna', val: 'Brushed Silver & Classic White Dial' }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       IN-MEMORY APPLICATION STATE (100% Wix Iframe Safe)
+       ======================================================================== */
+    const state = {
+      activeFilter: 'all',
+      activeModalId: null,
+      activeProductId: null,
+      lastFocusedEl: null,
+      isDrawerOpen: false,
+      motionPaused: false,
+      pinCurrentStage: 0,
+      toastTimer: null
+    };
+
+    (function initVyroxExperience() {
+      'use strict';
+
+      document.documentElement.classList.add('js-ready');
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+      if (prefersReducedMotion) {
+        state.motionPaused = true;
+        document.body.classList.add('motion-paused');
+      }
+
+      /* ----------------------------------------------------------------------
+         1. IMAGE RESOLVER, LETTERBOX AUTO-CROP, & HOROLOGY SVG FALLBACK
+         ---------------------------------------------------------------------- */
+      function getAlternatePath(src) {
+        if (!src) return null;
+        if (src.indexOf('assets/images/') === 0) return src.replace('assets/images/', 'images/');
+        if (src.indexOf('images/') === 0) return 'assets/' + src;
+        return null;
+      }
+
+      function bindImageResilience(imgEl) {
+        if (!imgEl) return;
+        const frame = imgEl.closest('.media-frame');
+
+        const evaluateLoaded = () => {
+          if (imgEl.naturalWidth > 0) {
+            if (frame) frame.classList.remove('is-fallback');
+            const aspect = imgEl.naturalHeight / imgEl.naturalWidth;
+            if (VYROX_CONFIG.autoCropLetterbox && aspect > 1.55) {
+              imgEl.classList.add('has-letterbox');
+            } else {
+              imgEl.classList.remove('has-letterbox');
+            }
+          } else if (frame) {
+            frame.classList.add('is-fallback');
+          }
+        };
+
+        imgEl.addEventListener('load', evaluateLoaded);
+        imgEl.addEventListener('error', () => {
+          const triedAlt = imgEl.getAttribute('data-alt-tried') === '1';
+          const alt = !triedAlt ? getAlternatePath(imgEl.getAttribute('src')) : null;
+          if (alt) {
+            imgEl.setAttribute('data-alt-tried', '1');
+            imgEl.setAttribute('src', alt);
+          } else if (frame) {
+            frame.classList.add('is-fallback');
+          }
+        });
+
+        if (imgEl.complete) {
+          if (imgEl.naturalWidth > 0) {
+            evaluateLoaded();
+          } else {
+            imgEl.dispatchEvent(new Event('error'));
+          }
+        }
+      }
+
+      function hydrateStaticImages() {
+        document.querySelectorAll('img[data-config-img]').forEach((imgEl) => {
+          const key = imgEl.getAttribute('data-config-img');
+          const configured = VYROX_CONFIG.images && VYROX_CONFIG.images[key];
+          bindImageResilience(imgEl);
+          if (configured && imgEl.getAttribute('src') !== configured) {
+            imgEl.setAttribute('src', configured);
+          } else if (!configured) {
+            const frame = imgEl.closest('.media-frame');
+            if (frame) frame.classList.add('is-fallback');
+          }
+        });
+      }
+
+      function buildWatchFrameHTML(imageKey, altText, extraClass) {
+        const meta = IMAGE_META[imageKey] || { tone: 'dark', editorial: false };
+        const src = (VYROX_CONFIG.images && VYROX_CONFIG.images[imageKey]) || '';
+        const extra = extraClass ? ' ' + extraClass : '';
+
+        if (meta.tone === 'dark') {
+          return (
+            '<div class="media-frame media-frame--dark' + extra + '">' +
+              '<img src="' + src + '" alt="' + altText + '" width="736" height="736" loading="lazy">' +
+              '<div class="media-fallback" aria-hidden="true">' +
+                '<svg class="media-fallback__dial" viewBox="0 0 120 120" fill="none">' +
+                  '<rect x="18" y="18" width="84" height="84" stroke="#C9A96E" stroke-width="1"/>' +
+                  '<circle cx="60" cy="60" r="32" stroke="#F4F3EF" stroke-opacity="0.32" stroke-width="0.8"/>' +
+                  '<line x1="60" y1="60" x2="60" y2="34" stroke="#F4F3EF" stroke-width="1.3"/>' +
+                  '<line x1="60" y1="60" x2="82" y2="60" stroke="#C9A96E" stroke-width="1.1"/>' +
+                '</svg>' +
+                '<span class="media-fallback__ref">VYROX WATCH</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        const editorialClass = meta.editorial ? ' media-frame--matte-editorial' : '';
+        return (
+          '<div class="media-frame media-frame--matte' + editorialClass + extra + '">' +
+            '<div class="matte-aperture">' +
+              '<img src="' + src + '" alt="' + altText + '" width="736" height="736" loading="lazy">' +
+              '<div class="media-fallback" aria-hidden="true">' +
+                '<svg class="media-fallback__dial" viewBox="0 0 120 120" fill="none">' +
+                  '<circle cx="60" cy="60" r="42" stroke="#09090B" stroke-width="1"/>' +
+                  '<line x1="60" y1="60" x2="60" y2="30" stroke="#09090B" stroke-width="1.2"/>' +
+                  '<line x1="60" y1="60" x2="80" y2="62" stroke="#4E4C47" stroke-width="1"/>' +
+                '</svg>' +
+                '<span class="media-fallback__ref">VYROX WATCH</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ----------------------------------------------------------------------
+         2. WHATSAPP LINK BUILDER & CONTACT HYDRATION
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toastBanner');
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        if (state.toastTimer) clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+        }, 4200);
+      }
+
+      function getCleanWhatsAppNumber() {
+        const raw = VYROX_CONFIG.contact && VYROX_CONFIG.contact.whatsappNumber;
+        const clean = String(raw || '').replace(/[^\d]/g, '');
+        return clean.length >= 8 ? clean : '6289517349309';
+      }
+
+      function buildWhatsAppUrl(message) {
+        return 'https://wa.me/' + getCleanWhatsAppNumber() + '?text=' + encodeURIComponent(message);
+      }
+
+      function hydrateContactSection() {
+        const c = VYROX_CONFIG.contact || {};
+        const waLink = document.getElementById('contactWhatsappLink');
+        const igLink = document.getElementById('contactInstagramLink');
+        const emailLink = document.getElementById('contactEmailLink');
+        const locEl = document.getElementById('contactLocationText');
+        const policyWaBtn = document.getElementById('policyWhatsappBtn');
+
+        if (waLink) {
+          waLink.textContent = c.whatsappDisplay || ('+' + getCleanWhatsAppNumber());
+          waLink.href = buildWhatsAppUrl('Halo VYROX WATCH, saya ingin menanyakan koleksi jam tangan VYROX dan ketersediaan stok.');
+        }
+
+        if (igLink) {
+          igLink.textContent = c.instagramHandle || '@vyrox.watch';
+          igLink.href = (c.instagramUrl && c.instagramUrl !== '#')
+            ? c.instagramUrl
+            : 'https://instagram.com/vyrox.watch';
+        }
+
+        const cleanEmail = String(c.email || '').trim();
+        if (emailLink) {
+          if (cleanEmail) {
+            emailLink.textContent = cleanEmail;
+            emailLink.href = 'mailto:' + cleanEmail;
+          } else {
+            emailLink.textContent = 'Hubungi via WhatsApp';
+            emailLink.href = buildWhatsAppUrl('Halo VYROX WATCH, saya ingin menghubungi tim VYROX.');
+          }
+        }
+
+        if (locEl) {
+          locEl.textContent = c.location || 'Indonesia';
+        }
+
+        if (policyWaBtn) {
+          policyWaBtn.href = buildWhatsAppUrl('Halo VYROX WATCH, saya ingin menanyakan metode pembayaran, pengiriman, dan garansi produk.');
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         3. SMOOTH SCROLL NAVIGATION (Wix Iframe-Safe)
+         ---------------------------------------------------------------------- */
+      function smoothScrollTo(selector) {
+        const target = document.querySelector(selector);
+        if (!target) return;
+        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      document.querySelectorAll('[data-scroll-target]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          const selector = el.getAttribute('data-scroll-target');
+          if (!selector) return;
+          e.preventDefault();
+          if (state.isDrawerOpen) closeMobileDrawer(false);
+          smoothScrollTo(selector);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. MAGNETIC MICRO-PULL ON PRIMARY CTA BUTTONS (Desktop Fine Pointer)
+         ---------------------------------------------------------------------- */
+      if (!isCoarsePointer && !prefersReducedMotion) {
+        document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+          btn.addEventListener('mousemove', (e) => {
+            if (state.motionPaused) return;
+            const r = btn.getBoundingClientRect();
+            const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+            const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+            btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0)';
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = '';
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         5. HERO LIVE REAL-TIME HOROLOGY CLOCK + AMBIENT MOTION TOGGLE
+         ---------------------------------------------------------------------- */
+      const heroHourMarker = document.getElementById('heroHourMarker');
+      const heroMinMarker = document.getElementById('heroMinMarker');
+      const heroSecMarker = document.getElementById('heroSecMarker');
+      const motionToggleBtn = document.getElementById('motionToggleBtn');
+      const motionPauseIcon = document.getElementById('motionPauseIcon');
+      const motionPlayIcon = document.getElementById('motionPlayIcon');
+
+      function tickLiveClock() {
+        const now = new Date();
+        const h = now.getHours();
+        const m = now.getMinutes();
+        const s = now.getSeconds();
+        const ms = now.getMilliseconds();
+
+        const secAngle = (s + (state.motionPaused ? 0 : ms / 1000)) * 6;
+        const minAngle = (m + s / 60) * 6;
+        const hourAngle = ((h % 12) + m / 60) * 30;
+
+        if (heroHourMarker) heroHourMarker.setAttribute('transform', 'rotate(' + hourAngle.toFixed(2) + ' 210 210)');
+        if (heroMinMarker) heroMinMarker.setAttribute('transform', 'rotate(' + minAngle.toFixed(2) + ' 210 210)');
+        if (heroSecMarker) heroSecMarker.setAttribute('transform', 'rotate(' + secAngle.toFixed(2) + ' 210 210)');
+      }
+
+      function updateMotionToggleUI() {
+        document.body.classList.toggle('motion-paused', state.motionPaused);
+        if (motionToggleBtn) {
+          motionToggleBtn.setAttribute('aria-pressed', state.motionPaused ? 'true' : 'false');
+          motionToggleBtn.setAttribute('aria-label', state.motionPaused ? 'Lanjutkan animasi latar' : 'Jeda animasi latar');
+        }
+        if (motionPauseIcon) motionPauseIcon.style.display = state.motionPaused ? 'none' : 'block';
+        if (motionPlayIcon) motionPlayIcon.style.display = state.motionPaused ? 'block' : 'none';
+      }
+
+      if (motionToggleBtn) {
+        motionToggleBtn.addEventListener('click', () => {
+          state.motionPaused = !state.motionPaused;
+          updateMotionToggleUI();
+        });
+      }
+      updateMotionToggleUI();
+      tickLiveClock();
+
+      /* ----------------------------------------------------------------------
+         6. HERO AMBIENT CANVAS PARTICLES + 3D MOUSE TILT INTERPOLATION
+         ---------------------------------------------------------------------- */
+      const heroCanvas = document.getElementById('heroParticlesCanvas');
+      const heroSection = document.getElementById('home');
+      const hero3dViewport = document.getElementById('hero3dViewport');
+      const hero3dStage = document.getElementById('hero3dStage');
+      const heroGlassSheen = document.getElementById('heroGlassSheen');
+
+      let heroTiltTargetX = 0;
+      let heroTiltTargetY = 0;
+      let heroTiltCurrX = 0;
+      let heroTiltCurrY = 0;
+
+      if (heroSection && !isCoarsePointer) {
+        heroSection.addEventListener('mousemove', (e) => {
+          if (state.motionPaused) return;
+          const rect = heroSection.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          heroTiltTargetY = nx * 16;
+          heroTiltTargetX = -ny * 14;
+          if (heroGlassSheen) {
+            heroGlassSheen.style.setProperty('--sheen-x', (nx * 34).toFixed(1) + '%');
+            heroGlassSheen.style.setProperty('--sheen-y', (ny * 24).toFixed(1) + '%');
+          }
+        });
+
+        heroSection.addEventListener('mouseleave', () => {
+          heroTiltTargetX = 0;
+          heroTiltTargetY = 0;
+          if (heroGlassSheen) {
+            heroGlassSheen.style.setProperty('--sheen-x', '-10%');
+            heroGlassSheen.style.setProperty('--sheen-y', '-10%');
+          }
+        });
+      }
+
+      const particles = [];
+      let canvasCtx = null;
+      let canvasW = 0;
+      let canvasH = 0;
+
+      function setupHeroCanvas() {
+        if (!heroCanvas) return;
+        canvasCtx = heroCanvas.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasW = heroCanvas.clientWidth || window.innerWidth;
+        canvasH = heroCanvas.clientHeight || window.innerHeight;
+        heroCanvas.width = Math.floor(canvasW * dpr);
+        heroCanvas.height = Math.floor(canvasH * dpr);
+        if (canvasCtx) canvasCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        particles.length = 0;
+        const count = window.innerWidth < 768 ? 16 : 28;
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * canvasW,
+            y: Math.random() * canvasH,
+            r: 0.7 + Math.random() * 1.35,
+            vx: (Math.random() - 0.5) * 0.16,
+            vy: -0.06 - Math.random() * 0.16,
+            alpha: 0.14 + Math.random() * 0.34
+          });
+        }
+      }
+
+      setupHeroCanvas();
+
+      function renderHeroParticles() {
+        if (!canvasCtx || !canvasW || !canvasH) return;
+        canvasCtx.clearRect(0, 0, canvasW, canvasH);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (!state.motionPaused) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -8) p.y = canvasH + 8;
+            if (p.x < -8) p.x = canvasW + 8;
+            if (p.x > canvasW + 8) p.x = -8;
+          }
+          canvasCtx.beginPath();
+          canvasCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          canvasCtx.fillStyle = 'rgba(201, 169, 110, ' + p.alpha.toFixed(2) + ')';
+          canvasCtx.fill();
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         7. STICKY-PIN 3D MULTI-LAYER SCROLLYTELLING ENGINE (LERP + RAF)
+         ---------------------------------------------------------------------- */
+      const pinTrack = document.getElementById('pinTrack');
+      const pin3dWorld = document.getElementById('pin3dWorld');
+      const pinLayer0 = document.getElementById('pinLayer0');
+      const pinLayer1 = document.getElementById('pinLayer1');
+      const pinLayer2 = document.getElementById('pinLayer2');
+      const pinLayer3 = document.getElementById('pinLayer3');
+      const pinLayer4 = document.getElementById('pinLayer4');
+      const pinSapphireSheen = document.getElementById('pinSapphireSheen');
+      const pinStageAura = document.getElementById('pinStageAura');
+      const pinStageNumber = document.getElementById('pinStageNumber');
+      const pinHudBarFill = document.getElementById('pinHudBarFill');
+
+      const pinCopySlides = Array.from(document.querySelectorAll('[data-pin-copy]'));
+      const pinWatchCards = Array.from(document.querySelectorAll('[data-pin-card]'));
+      const pinRailBtns = Array.from(document.querySelectorAll('.pin-rail__btn'));
+      const pinMobileDots = Array.from(document.querySelectorAll('.pin-mobile-dot'));
+
+      let pinTargetProgress = 0;
+      let pinSmoothProgress = 0;
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function clamp(val, min, max) {
+        return Math.min(Math.max(val, min), max);
+      }
+
+      function computePinTarget() {
+        if (!pinTrack) return 0;
+        const rect = pinTrack.getBoundingClientRect();
+        const scrollable = pinTrack.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return 0;
+        return clamp(-rect.top / scrollable, 0, 1);
+      }
+
+      function applyPinStageChoreography(p) {
+        const stageIdx = p < 0.25 ? 0 : p < 0.50 ? 1 : p < 0.75 ? 2 : 3;
+        const localT = clamp((p - stageIdx * 0.25) / 0.25, 0, 1);
+
+        if (stageIdx !== state.pinCurrentStage) {
+          state.pinCurrentStage = stageIdx;
+          pinCopySlides.forEach((el, idx) => el.classList.toggle('is-active', idx === stageIdx));
+          pinWatchCards.forEach((el, idx) => el.classList.toggle('is-active', idx === stageIdx));
+          pinRailBtns.forEach((btn, idx) => {
+            const active = idx === stageIdx;
+            btn.classList.toggle('is-active', active);
+            if (active) btn.setAttribute('aria-current', 'step');
+            else btn.removeAttribute('aria-current');
+          });
+          pinMobileDots.forEach((dot, idx) => dot.classList.toggle('is-active', idx === stageIdx));
+
+          if (pinStageNumber) pinStageNumber.textContent = '0' + (stageIdx + 1);
+        }
+
+        // Update HUD Progress Bar
+        if (pinHudBarFill) pinHudBarFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+
+        // Warm ambient aura peaks smoothly on Stage 3 (Elegance)
+        if (pinStageAura) {
+          const eleganceWarmth = stageIdx === 2 ? 0.85 : (stageIdx === 3 ? 0.52 : 0.35);
+          pinStageAura.style.opacity = String(eleganceWarmth);
+        }
+
+        if (prefersReducedMotion) {
+          if (pin3dWorld) pin3dWorld.style.transform = 'none';
+          return;
+        }
+
+        const isMobile = window.innerWidth < 768;
+        const depthScale = isMobile ? 0.55 : 1;
+
+        // Piecewise smooth 3D choreography across all 4 stages
+        let rotX = 0, rotY = 0, rotZ = 0, worldScale = 1, explodeFactor = 0;
+
+        if (stageIdx === 0) {
+          // Stage 1 (0%-25%): Classic approaches from slight angle to squarely face viewer
+          rotY = lerp(-20, 2, localT);
+          rotX = lerp(8, 0, localT);
+          rotZ = lerp(-3, 0, localT);
+          worldScale = lerp(0.90, 1.01, localT);
+          explodeFactor = lerp(0.1, 0.25, localT);
+        } else if (stageIdx === 1) {
+          // Stage 2 (25%-50%): Sport Exploded Separation + Dynamic -14deg Tilt
+          rotY = lerp(2, 14, localT);
+          rotX = lerp(0, 7, localT);
+          rotZ = lerp(0, -14, localT);
+          worldScale = lerp(1.01, 0.96, localT);
+          explodeFactor = lerp(0.25, 1.0, Math.sin(localT * Math.PI * 0.85));
+        } else if (stageIdx === 2) {
+          // Stage 3 (50%-75%): Elegance Macro Zoom + Poised Tilt
+          rotY = lerp(14, -10, localT);
+          rotX = lerp(7, -5, localT);
+          rotZ = lerp(-14, 2, localT);
+          worldScale = lerp(0.96, 1.07, localT);
+          explodeFactor = lerp(0.85, 0.45, localT);
+        } else {
+          // Stage 4 (75%-100%): Minimal Precision Convergence to Clean Zero Axis
+          rotY = lerp(-10, 0, localT);
+          rotX = lerp(-5, 0, localT);
+          rotZ = lerp(2, 0, localT);
+          worldScale = lerp(1.07, 1.0, localT);
+          explodeFactor = lerp(0.45, 0.0, localT);
+        }
+
+        if (pin3dWorld) {
+          pin3dWorld.style.transform =
+            'scale(' + worldScale.toFixed(4) + ') ' +
+            'rotateX(' + (rotX * depthScale).toFixed(2) + 'deg) ' +
+            'rotateY(' + (rotY * depthScale).toFixed(2) + 'deg) ' +
+            'rotateZ(' + (rotZ * depthScale).toFixed(2) + 'deg)';
+        }
+
+        const z0 = (-130 - explodeFactor * 60) * depthScale;
+        const z1 = (-50 - explodeFactor * 38) * depthScale;
+        const z3 = (55 + explodeFactor * 32) * depthScale;
+        const z4 = (95 + explodeFactor * 42) * depthScale;
+
+        const ringSpin0 = p * 260 + (stageIdx === 1 ? localT * 95 : 0);
+        const ringSpin1 = -p * 190;
+
+        if (pinLayer0) {
+          pinLayer0.style.transform = 'translate3d(0,0,' + z0.toFixed(1) + 'px) rotateZ(' + ringSpin0.toFixed(1) + 'deg)';
+        }
+        if (pinLayer1) {
+          pinLayer1.style.transform = 'translate3d(0,0,' + z1.toFixed(1) + 'px) rotateZ(' + ringSpin1.toFixed(1) + 'deg)';
+        }
+        if (pinLayer2) {
+          pinLayer2.style.transform = 'translate3d(0,0,0px)';
+        }
+        if (pinLayer3) {
+          pinLayer3.style.transform = 'translate3d(0,0,' + z3.toFixed(1) + 'px)';
+        }
+        if (pinSapphireSheen) {
+          const sheenPos = -45 + (p * 360 % 120);
+          pinSapphireSheen.style.transform = 'translate3d(' + sheenPos.toFixed(1) + '%, 0, 0)';
+        }
+        if (pinLayer4) {
+          pinLayer4.style.transform = 'translate3d(0,0,' + z4.toFixed(1) + 'px)';
+        }
+      }
+
+      // Clickable Progress Rail & Mobile Stage Dots Jump Directly to Stage Scroll Position
+      function jumpToPinStage(stageIndex) {
+        if (!pinTrack) return;
+        const trackTop = pinTrack.getBoundingClientRect().top + window.scrollY;
+        const scrollable = pinTrack.offsetHeight - window.innerHeight;
+        const targetFraction = stageIndex * 0.25 + 0.12;
+        const destinationY = trackTop + scrollable * clamp(targetFraction, 0, 0.99);
+        window.scrollTo({
+          top: Math.round(destinationY),
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+      }
+
+      document.querySelectorAll('[data-pin-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-pin-jump') || '0', 10);
+          jumpToPinStage(idx);
+        });
+      });
+
+      document.querySelectorAll('[data-jump-series]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const series = btn.getAttribute('data-jump-series') || 'all';
+          setProductFilter(series);
+          smoothScrollTo('#best-sellers');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         8. MASTER SCROLL UI, STORY PARALLAX, & UNIFIED ANIMATION LOOP
+         ---------------------------------------------------------------------- */
+      const headerEl = document.getElementById('siteHeader');
+      const progressBarEl = document.getElementById('scrollProgressBar');
+      const storySection = document.getElementById('our-story');
+      const storyParallaxNum = document.getElementById('storyParallaxNum');
+      const storyParallaxPlate = document.getElementById('storyParallaxPlate');
+      const navLinks = Array.from(document.querySelectorAll('.primary-nav__link'));
+      const trackedSections = ['home', 'our-story', 'collection', 'best-sellers', 'our-details', 'contact']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function updateScrollMetrics() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const globalProgress = docHeight > 0 ? clamp(scrollTop / docHeight, 0, 1) : 0;
+
+        if (progressBarEl) {
+          progressBarEl.style.transform = 'scaleX(' + globalProgress.toFixed(4) + ')';
+        }
+        if (headerEl) {
+          headerEl.classList.toggle('is-scrolled', scrollTop > 28);
+        }
+
+        // Scrollspy including bottom #contact detection
+        let currentId = 'home';
+        const triggerLine = scrollTop + 150;
+        trackedSections.forEach((sec) => {
+          if (sec.offsetTop <= triggerLine) {
+            currentId = sec.id;
+          }
+        });
+        if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 48) {
+          currentId = 'contact';
+        }
+
+        navLinks.forEach((link) => {
+          const targetId = (link.getAttribute('data-scroll-target') || '').replace('#', '');
+          const isMatch = targetId === currentId;
+          link.classList.toggle('is-active', isMatch);
+          if (isMatch) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+
+        // Subtle Story Parallax (02 watermark & plate)
+        if (!prefersReducedMotion && !state.motionPaused && storySection && window.innerWidth >= 1024) {
+          const sRect = storySection.getBoundingClientRect();
+          if (sRect.bottom > 0 && sRect.top < window.innerHeight) {
+            const rel = (window.innerHeight - sRect.top) / (window.innerHeight + sRect.height) - 0.5;
+            if (storyParallaxNum) storyParallaxNum.style.transform = 'translate3d(0,' + (rel * 56).toFixed(1) + 'px,0)';
+            if (storyParallaxPlate) storyParallaxPlate.style.transform = 'translate3d(0,' + (-rel * 24).toFixed(1) + 'px,0)';
+          }
+        }
+
+        pinTargetProgress = computePinTarget();
+      }
+
+      window.addEventListener('scroll', updateScrollMetrics, { passive: true });
+      window.addEventListener('resize', () => {
+        setupHeroCanvas();
+        updateScrollMetrics();
+      });
+
+      function mainAnimationFrame() {
+        // 1. Live Clock
+        tickLiveClock();
+
+        // 2. Hero Ambient Canvas & 3D Tilt Lerp (only while hero near viewport)
+        if (heroSection) {
+          const hRect = heroSection.getBoundingClientRect();
+          if (hRect.bottom > -80) {
+            renderHeroParticles();
+            if (hero3dStage && !prefersReducedMotion && !isCoarsePointer) {
+              if (state.motionPaused) {
+                heroTiltTargetX = 0;
+                heroTiltTargetY = 0;
+              }
+              heroTiltCurrX = lerp(heroTiltCurrX, heroTiltTargetX, 0.09);
+              heroTiltCurrY = lerp(heroTiltCurrY, heroTiltTargetY, 0.09);
+              hero3dStage.style.transform =
+                'rotateX(' + heroTiltCurrX.toFixed(2) + 'deg) rotateY(' + heroTiltCurrY.toFixed(2) + 'deg)';
+            }
+          }
+        }
+
+        // 3. Sticky-Pin Lerp Interpolation
+        if (prefersReducedMotion) {
+          pinSmoothProgress = pinTargetProgress;
+        } else {
+          const diff = pinTargetProgress - pinSmoothProgress;
+          pinSmoothProgress = Math.abs(diff) < 0.0004 ? pinTargetProgress : lerp(pinSmoothProgress, pinTargetProgress, 0.12);
+        }
+        applyPinStageChoreography(pinSmoothProgress);
+
+        window.requestAnimationFrame(mainAnimationFrame);
+      }
+
+      updateScrollMetrics();
+      pinSmoothProgress = pinTargetProgress;
+      applyPinStageChoreography(pinSmoothProgress);
+      window.requestAnimationFrame(mainAnimationFrame);
+
+      /* ----------------------------------------------------------------------
+         9. MOBILE NAVIGATION DRAWER
+         ---------------------------------------------------------------------- */
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
+      const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+      function openMobileDrawer() {
+        if (!mobileDrawer) return;
+        state.isDrawerOpen = true;
+        state.lastFocusedEl = document.activeElement;
+        mobileDrawer.classList.add('is-open');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
+        if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        if (drawerCloseBtn) drawerCloseBtn.focus();
+      }
+
+      function closeMobileDrawer(restoreFocus) {
+        if (!mobileDrawer) return;
+        state.isDrawerOpen = false;
+        mobileDrawer.classList.remove('is-open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+        if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'false');
+        if (!state.activeModalId) document.body.style.overflow = '';
+        if (restoreFocus && menuToggleBtn) menuToggleBtn.focus();
+      }
+
+      if (menuToggleBtn) menuToggleBtn.addEventListener('click', openMobileDrawer);
+      if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', () => closeMobileDrawer(true));
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', () => closeMobileDrawer(true));
+
+      /* ----------------------------------------------------------------------
+         10. BEST SELLERS ASYMMETRIC RENDER + 3D CARD HOVER TILT + FILTER
+         ---------------------------------------------------------------------- */
+      const productsGrid = document.getElementById('productsGrid');
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+
+      function bindCardTilt(cardEl) {
+        if (isCoarsePointer || prefersReducedMotion) return;
+        cardEl.addEventListener('mousemove', (e) => {
+          if (state.motionPaused) return;
+          const r = cardEl.getBoundingClientRect();
+          const rx = -((e.clientY - r.top) / r.height - 0.5) * 6;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+          cardEl.style.transform = 'perspective(1100px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+        });
+        cardEl.addEventListener('mouseleave', () => {
+          cardEl.style.transform = '';
+        });
+      }
+
+      function renderProducts(filterKey) {
+        if (!productsGrid) return;
+        const filtered = filterKey === 'all'
+          ? VYROX_PRODUCTS
+          : VYROX_PRODUCTS.filter((p) => p.series === filterKey);
+
+        productsGrid.classList.toggle('is-asymmetric', filtered.length === 4);
+        productsGrid.classList.toggle('is-single', filtered.length === 1);
+
+        productsGrid.innerHTML = filtered.map((product) => (
+          '<article class="product-card" data-product-id="' + product.id + '">' +
+            '<div class="product-card__media-wrap">' +
+              buildWatchFrameHTML(product.primaryImg, 'Jam tangan VYROX ' + product.name, 'product-card__media') +
+            '</div>' +
+            '<div class="product-card__body">' +
+              '<div class="product-card__meta">' +
+                '<span class="product-card__series">' + product.seriesLabel + '</span>' +
+              '</div>' +
+              '<h3 class="product-card__name">' + product.name + '</h3>' +
+              '<p class="product-card__tagline">' + product.tagline + '</p>' +
+              '<div class="product-card__footer">' +
+                '<span class="product-card__price">' + product.price + '</span>' +
+                '<button type="button" class="product-card__btn" data-view-product="' + product.id + '" aria-label="Lihat detail ' + product.name + '">VIEW PRODUCT</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        )).join('');
+
+        productsGrid.querySelectorAll('img').forEach(bindImageResilience);
+        productsGrid.querySelectorAll('.product-card').forEach(bindCardTilt);
+        productsGrid.querySelectorAll('[data-view-product]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openProductModal(btn.getAttribute('data-view-product'), btn);
+          });
+        });
+      }
+
+      function setProductFilter(seriesKey) {
+        state.activeFilter = seriesKey;
+        filterBtns.forEach((btn) => {
+          const active = btn.getAttribute('data-filter') === seriesKey;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        renderProducts(seriesKey);
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setProductFilter(btn.getAttribute('data-filter') || 'all');
+        });
+      });
+
+      renderProducts('all');
+
+      /* ----------------------------------------------------------------------
+         11. SECTION 05 SPECIFICATION ACCORDION + INTERACTIVE SVG ANATOMY SYNC
+         ---------------------------------------------------------------------- */
+      const specAccordion = document.getElementById('specAccordion');
+      const anatomyZones = Array.from(document.querySelectorAll('[data-anatomy-zone]'));
+      const anatomyActiveLabel = document.getElementById('anatomyActiveLabel');
+
+      function highlightAnatomyZone(zoneId, labelText) {
+        anatomyZones.forEach((g) => {
+          g.classList.toggle('is-highlighted', g.getAttribute('data-anatomy-zone') === String(zoneId));
+        });
+        if (anatomyActiveLabel && labelText) {
+          anatomyActiveLabel.textContent = labelText;
+        }
+      }
+
+      if (specAccordion) {
+        const specItems = Array.from(specAccordion.querySelectorAll('.spec-item'));
+        specItems.forEach((item) => {
+          const zone = item.getAttribute('data-spec-zone');
+          const zoneTitle = item.getAttribute('data-spec-title');
+          const trigger = item.querySelector('.spec-item__trigger');
+
+          item.addEventListener('mouseenter', () => {
+            highlightAnatomyZone(zone, zoneTitle);
+          });
+
+          if (trigger) {
+            trigger.addEventListener('focus', () => highlightAnatomyZone(zone, zoneTitle));
+            trigger.addEventListener('click', () => {
+              const wasOpen = item.classList.contains('is-open');
+              specItems.forEach((sib) => {
+                sib.classList.remove('is-open');
+                const b = sib.querySelector('.spec-item__trigger');
+                const ic = sib.querySelector('.spec-item__icon');
+                if (b) b.setAttribute('aria-expanded', 'false');
+                if (ic) ic.textContent = '+';
+              });
+              if (!wasOpen) {
+                item.classList.add('is-open');
+                trigger.setAttribute('aria-expanded', 'true');
+                const ic = item.querySelector('.spec-item__icon');
+                if (ic) ic.textContent = '-';
+                highlightAnatomyZone(zone, zoneTitle);
+              }
+            });
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         12. SECTION 07 COUPLE WATCH BUNDLE LIVE DIPTYCH & CLAIM ACTION
+         ---------------------------------------------------------------------- */
+      const bundleWatch1 = document.getElementById('bundleWatch1');
+      const bundleWatch2 = document.getElementById('bundleWatch2');
+      const bundleGiftCheck = document.getElementById('bundleGiftCheck');
+      const bundlePlate1 = document.getElementById('bundlePlate1');
+      const bundlePlate2 = document.getElementById('bundlePlate2');
+      const claimOfferBtn = document.getElementById('claimOfferBtn');
+
+      function findProductById(id) {
+        return VYROX_PRODUCTS.find((p) => p.id === id) || VYROX_PRODUCTS[0];
+      }
+
+      function updateBundleOffer() {
+        const p1 = findProductById(bundleWatch1 ? bundleWatch1.value : 'sport-x02');
+        const p2 = findProductById(bundleWatch2 ? bundleWatch2.value : 'elegance-w03');
+
+        if (bundlePlate1) {
+          bundlePlate1.innerHTML =
+            buildWatchFrameHTML(p1.primaryImg, 'Bundle pilihan 1: ' + p1.name, '') +
+            '<span class="offer__plate-label">' + p1.name + '</span>';
+          bundlePlate1.querySelectorAll('img').forEach(bindImageResilience);
+        }
+
+        if (bundlePlate2) {
+          bundlePlate2.innerHTML =
+            buildWatchFrameHTML(p2.primaryImg, 'Bundle pilihan 2: ' + p2.name, '') +
+            '<span class="offer__plate-label">' + p2.name + '</span>';
+          bundlePlate2.querySelectorAll('img').forEach(bindImageResilience);
+        }
+
+        if (claimOfferBtn) {
+          const giftLine = bundleGiftCheck && bundleGiftCheck.checked
+            ? 'Ya, sertakan Exclusive Gift Packaging'
+            : 'Tanpa Gift Packaging';
+
+          const msg =
+            'Halo VYROX WATCH, saya ingin memesan Couple Watch Bundle (Rp449.000):\n' +
+            '- Jam Tangan 1: ' + p1.name + '\n' +
+            '- Jam Tangan 2: ' + p2.name + '\n' +
+            '- Gift Packaging: ' + giftLine + '\n' +
+            'Apakah stok tersedia?';
+
+          claimOfferBtn.href = buildWhatsAppUrl(msg);
+        }
+      }
+
+      if (bundleWatch1) bundleWatch1.addEventListener('change', updateBundleOffer);
+      if (bundleWatch2) bundleWatch2.addEventListener('change', updateBundleOffer);
+      if (bundleGiftCheck) bundleGiftCheck.addEventListener('change', updateBundleOffer);
+      updateBundleOffer();
+
+      /* ----------------------------------------------------------------------
+         13. ACCESSIBLE MODALS (Product Quick-View, Order Summary, Policy Tabs)
+         ---------------------------------------------------------------------- */
+      function openModalById(modalId, triggerEl) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        if (state.activeModalId && state.activeModalId !== modalId) {
+          const prev = document.getElementById(state.activeModalId);
+          if (prev) {
+            prev.classList.remove('is-open');
+            prev.setAttribute('aria-hidden', 'true');
+          }
+        }
+        state.activeModalId = modalId;
+        state.lastFocusedEl = triggerEl || document.activeElement;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        const closeBtn = modal.querySelector('.modal__close');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModalById(modalId, restoreFocus) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        if (state.activeModalId === modalId) state.activeModalId = null;
+        if (!state.isDrawerOpen && !state.activeModalId) {
+          document.body.style.overflow = '';
+        }
+        if (restoreFocus && state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+          state.lastFocusedEl.focus();
+        }
+      }
+
+      function renderModalGalleryImage(product, angleIndex) {
+        const host = document.getElementById('modalMediaHost');
+        const switcher = document.getElementById('modalGallerySwitcher');
+        const angle = product.gallery[angleIndex] || product.gallery[0];
+
+        if (host && angle) {
+          host.innerHTML = buildWatchFrameHTML(angle.key, product.name + ' ' + angle.label, 'modal__media-frame');
+          host.querySelectorAll('img').forEach(bindImageResilience);
+        }
+
+        if (switcher) {
+          switcher.querySelectorAll('.gallery-angle-btn').forEach((btn, idx) => {
+            const active = idx === angleIndex;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        }
+      }
+
+      function openProductModal(productId, triggerEl) {
+        const product = findProductById(productId);
+        state.activeProductId = product.id;
+
+        const seriesEl = document.getElementById('modalProductSeries');
+        const titleEl = document.getElementById('modalProductTitle');
+        const priceEl = document.getElementById('modalProductPrice');
+        const descEl = document.getElementById('modalProductDesc');
+        const specsEl = document.getElementById('modalProductSpecs');
+        const switcher = document.getElementById('modalGallerySwitcher');
+        const orderBtn = document.getElementById('modalOrderBtn');
+
+        if (seriesEl) seriesEl.textContent = product.seriesLabel;
+        if (titleEl) titleEl.textContent = product.name;
+        if (priceEl) priceEl.textContent = product.price;
+        if (descEl) descEl.textContent = product.description;
+
+        if (orderBtn) {
+          const msg =
+            'Halo VYROX WATCH, saya ingin memesan ' + product.name +
+            ' (' + product.price + '). Apakah stok tersedia?';
+          orderBtn.href = buildWhatsAppUrl(msg);
+        }
+
+        if (specsEl) {
+          specsEl.innerHTML = product.specs.map((row) => (
+            '<div class="modal__spec-row">' +
+              '<dt class="modal__spec-key">' + row.key + '</dt>' +
+              '<dd class="modal__spec-val">' + row.val + '</dd>' +
+            '</div>'
+          )).join('');
+        }
+
+        if (switcher) {
+          switcher.innerHTML = product.gallery.map((g, idx) => (
+            '<button type="button" class="gallery-angle-btn' + (idx === 0 ? ' is-active' : '') + '" data-angle-idx="' + idx + '" aria-pressed="' + (idx === 0 ? 'true' : 'false') + '">' +
+              g.label +
+            '</button>'
+          )).join('');
+
+          switcher.querySelectorAll('.gallery-angle-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const i = parseInt(btn.getAttribute('data-angle-idx') || '0', 10);
+              renderModalGalleryImage(product, i);
+            });
+          });
+        }
+
+        renderModalGalleryImage(product, 0);
+        openModalById('productModal', triggerEl);
+      }
+
+      const modalBundleJumpBtn = document.getElementById('modalBundleJumpBtn');
+      if (modalBundleJumpBtn) {
+        modalBundleJumpBtn.addEventListener('click', () => {
+          const product = findProductById(state.activeProductId);
+          if (bundleWatch1 && product) {
+            bundleWatch1.value = product.id;
+            updateBundleOffer();
+          }
+          closeModalById('productModal', false);
+          smoothScrollTo('#special-offer');
+        });
+      }
+
+      // Policy Modal 3 Interactive Tabs
+      const policyTabBtns = Array.from(document.querySelectorAll('[data-policy-tab]'));
+      const policyBlocks = Array.from(document.querySelectorAll('.policy-block'));
+      const policyModalCode = document.getElementById('policyModalCode');
+      const policyCodeMap = {
+        pembayaran: 'METODE PEMBAYARAN',
+        pengiriman: 'PENGIRIMAN',
+        retur: 'KEBIJAKAN RETUR'
+      };
+
+      function activatePolicyTab(topic) {
+        const key = policyCodeMap[topic] ? topic : 'pembayaran';
+        policyTabBtns.forEach((btn) => {
+          const match = btn.getAttribute('data-policy-tab') === key;
+          btn.classList.toggle('is-active', match);
+          btn.setAttribute('aria-selected', match ? 'true' : 'false');
+        });
+        policyBlocks.forEach((block) => {
+          block.classList.toggle('is-active', block.id === 'policy-' + key);
+        });
+        if (policyModalCode) policyModalCode.textContent = policyCodeMap[key];
+      }
+
+      policyTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => activatePolicyTab(btn.getAttribute('data-policy-tab')));
+      });
+
+      document.querySelectorAll('[data-open-policy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activatePolicyTab(btn.getAttribute('data-open-policy'));
+          openModalById('policyModal', btn);
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach((el) => {
+        el.addEventListener('click', () => {
+          closeModalById(el.getAttribute('data-close-modal'), true);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (state.activeModalId) {
+          closeModalById(state.activeModalId, true);
+        } else if (state.isDrawerOpen) {
+          closeMobileDrawer(true);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         14. IFRAME-SAFE SCROLL REVEAL (IntersectionObserver)
+         ---------------------------------------------------------------------- */
+      const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+      if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const obs = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: '0px 0px -3% 0px' });
+
+        revealEls.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+            el.classList.add('is-visible');
+          } else {
+            obs.observe(el);
+          }
+        });
+      }
+
+      /* Hydrate Config Images & Contact Metadata */
+      hydrateStaticImages();
+      hydrateContactSection();
+    })();
+  </script>
+</body>
+</html>
